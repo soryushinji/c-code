@@ -7313,10 +7313,11 @@ size_t my_strlen(char* arr)
 }
 #endif
 //还有另一种strlen的形式
+#if 0
 size_t my_strlen(char* p);
 int main()
 {
-    char arr[] = "abcdefghijklmnopqrstuvwxy";
+    char arr[] = "abcdefghijklmnopqrstuvwxyz";
     size_t longth = my_strlen(arr);
     printf("%zu",longth);
     return 0;
@@ -7328,5 +7329,6 @@ size_t my_strlen(char* p)
     {
         p++;
     }
-    return p - start;
+    return (size_t)(p - start);
 }
+#endif
