@@ -7285,11 +7285,12 @@ int main()
     return 0;
 }
 #endif
-//写一个自己的strlen函数、
+//写一个自己的strlen函数
+#if 0
 size_t my_strlen(char* arr);
 int main()
 {
-    char arr[] = "abcdefghijklmnopqrstuvwxy";
+    char arr[] = "abcdefghijklmnopqrstuvwxyz";
     size_t longth = my_strlen(arr);
     printf("%zu",longth);
     return 0;
@@ -7309,4 +7310,23 @@ size_t my_strlen(char* arr)
         }
     }
     return i;
+}
+#endif
+//还有另一种strlen的形式
+size_t my_strlen(char* p);
+int main()
+{
+    char arr[] = "abcdefghijklmnopqrstuvwxyz";
+    size_t longth = my_strlen(arr);
+    printf("%zu",longth);
+    return 0;
+}
+size_t my_strlen(char* p)
+{
+    size_t start = *p;
+    while(p != '\0')
+    {
+        p++;
+    }
+    return *p - start;
 }
