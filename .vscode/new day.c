@@ -7250,11 +7250,12 @@ void test2(void)
 #endif
 int main()
 {
-    int a = 10;
-    int* p = &a;
-    printf("%p\n",*p);
-    printf("%p\n",&a);
-    printf("%d\n",*p);
+    // int a = 10;
+    // int* p = &a;
+    // printf("%p\n",p);
+    // printf("%p\n",&a);
+    // printf("%d\n",*p);
+    printf("%d\n",sizeof(double*));
     return 0;
 }
 //写一个自己的strlen函数、
