@@ -7255,7 +7255,32 @@ int main()
     // printf("%p\n",p);
     // printf("%p\n",&a);
     // printf("%d\n",*p);
-    printf("%d\n",sizeof(double*));
+    //printf("%d\n",sizeof(double*));
+    int arr[10] = {1,2,3,4,5,6,7,8,9,10};
+    int* p = &arr[0];
+    for(int i = 0;i < 10;i++)
+    {
+        printf("%d ",*(p + i));
+    }
+    printf("\n");
+    for(int i = 0;i < 10;i++)
+    {
+        printf("%d ",*p);
+        p++;
+    }
+    printf("\n");
+    p--;
+    for(int i = 0;i < 10;i++)
+    {
+        printf("%d ",*(p - i));
+    }
+    printf("\n");
+    for(int i = 0;i < 10;i++)
+    {
+        printf("%d ",*p);
+        p--;
+    }
+    printf("\n");
     return 0;
 }
 //写一个自己的strlen函数、
