@@ -7248,23 +7248,12 @@ void test2(void)
     printf("在test2里a为%d\n",a);
 }
 #endif
-//写一个自己的strlen函数、
-size_t my_strlen(char* arr);
 int main()
 {
-    char arr[] = "hello world";
-    size_t num = my_strlen(arr);
-    printf("arr数组的长度为:%zu",num);
+    int a = 10;
+    int* p = &a;
+    printf("%d\n",p);
+    printf("%d\n",*p);
     return 0;
 }
-size_t my_strlen(char* arr)
-{
-    int* start = arr;
-    int* p = &arr;
-    while(*p != '\0')
-    {
-        p++;
-    }
-    size_t num = (size_t)(p - start);
-    return num;
-}
+//写一个自己的strlen函数、
