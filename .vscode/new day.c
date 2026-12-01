@@ -7248,6 +7248,7 @@ void test2(void)
     printf("在test2里a为%d\n",a);
 }
 #endif
+#if 0
 int main()
 {
     // int a = 10;
@@ -7256,31 +7257,56 @@ int main()
     // printf("%p\n",&a);
     // printf("%d\n",*p);
     //printf("%d\n",sizeof(double*));
-    int arr[10] = {1,2,3,4,5,6,7,8,9,10};
-    int* p = &arr[0];
-    for(int i = 0;i < 10;i++)
-    {
-        printf("%d ",*(p + i));
-    }
-    printf("\n");
-    for(int i = 0;i < 10;i++)
-    {
-        printf("%d ",*p);
-        p++;
-    }
-    printf("\n");
-    p--;
-    for(int i = 0;i < 10;i++)
-    {
-        printf("%d ",*(p - i));
-    }
-    printf("\n");
-    for(int i = 0;i < 10;i++)
-    {
-        printf("%d ",*p);
-        p--;
-    }
-    printf("\n");
+    // int arr[10] = {1,2,3,4,5,6,7,8,9,10};
+    // int* p = &arr[0];
+    // for(int i = 0;i < 10;i++)
+    // {
+    //     printf("%d ",*(p + i));
+    // }
+    // printf("\n");
+    // for(int i = 0;i < 10;i++)
+    // {
+    //     printf("%d ",*p);
+    //     p++;
+    // }
+    // printf("\n");
+    // p--;
+    // for(int i = 0;i < 10;i++)
+    // {
+    //     printf("%d ",*(p - i));
+    // }
+    // printf("\n");
+    // for(int i = 0;i < 10;i++)
+    // {
+    //     printf("%d ",*p);
+    //     p--;
+    // }
+    // printf("\n");
     return 0;
 }
+#endif
 //写一个自己的strlen函数、
+size_t my_strlen(char* arr);
+int main()
+{
+    char arr[] = "abcdefghijklmnopqrstuvwxy";
+    size_t longth = my_strlen(arr);
+    printf("%zu",longth);
+    return 0;
+}
+size_t my_strlen(char* arr)
+{
+    size_t i = 0;
+    while(1)
+    {
+        if(arr[i] != '\0')
+        {
+            i++;
+        }
+        else
+        {
+            break;
+        }
+    }
+    return i;
+}
