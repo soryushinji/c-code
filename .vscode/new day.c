@@ -7316,17 +7316,17 @@ size_t my_strlen(char* arr)
 size_t my_strlen(char* p);
 int main()
 {
-    char arr[] = "abcdefghijklmnopqrstuvwxyz";
+    char arr[] = "abcdefghijklmnopqrstuvwxy";
     size_t longth = my_strlen(arr);
     printf("%zu",longth);
     return 0;
 }
 size_t my_strlen(char* p)
 {
-    size_t start = *p;
-    while(p != '\0')
+    char* start = &p[0];
+    while(*p != '\0')
     {
         p++;
     }
-    return *p - start;
+    return p - start;
 }
