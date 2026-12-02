@@ -5,6 +5,7 @@
 #include<windows.h>
 #include<ctype.h>
 #include<math.h>
+#include<assert.h>
 // int main()
 // {
     // float salary;
@@ -7332,3 +7333,9 @@ size_t my_strlen(char* p)
     return (size_t)(p - start);
 }
 #endif
+int main()
+{
+    int* p = NULL;
+    assert(p != NULL);
+    return 0;
+}
