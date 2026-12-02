@@ -7335,7 +7335,19 @@ size_t my_strlen(char* p)
 #endif
 int main()
 {
-    int* p = NULL;
-    assert(p != NULL);
+    // int* p = NULL;
+    // assert(p != NULL);
+    int arr[10] = {0};
+    int* p = arr;
+    int sz = sizeof(arr) / sizeof(arr[0]);
+    for(int i = 0;i < sz;i++)
+    {
+        *(p + i) = i + 1;
+
+    }
+    for(int i = 0;i < sz;i++)
+    {
+        printf("%d ",arr[i]);
+    }
     return 0;
 }
