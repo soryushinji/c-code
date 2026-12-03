@@ -7353,16 +7353,38 @@ int main()
     return 0;
 }
 #endif
-void change(int* a);
+#if 0
+void change1(int* a);
+void change2(int* a);
 int main()
 {
     int a = 10;
     printf("a = %d\n",a);
-    change(&a);
-    printf("a = %d\n",a);
+    change1(&a);
+    printf("change1:a = %d\n",a);
+    change2(&a);
+    printf("change2:a = %d\n",a);
     return 0;
 }
-void change(int* a)
+void change1(int* a)
 {
     a += 10;
+}
+void change2(int* a)
+{
+    *a += 10;
+}
+#endif
+int main()
+{
+    int a = 10;
+    int* p = &a;
+    int** pp = &p;
+    printf("%d %d %d\n",a,*p,**pp);
+    printf("%d %d %d\n",a,p,*pp);
+    printf("%d %d %d\n",a,p,pp);
+    printf("%d %p %p\n",a,*p,**pp);
+    printf("%d %p %p\n",a,p,*pp);
+    printf("%d %p %p\n",a,p,pp);
+    return 0;
 }
