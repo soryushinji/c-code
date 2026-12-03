@@ -7415,4 +7415,13 @@ int main()
         }
         printf("\n");
     }
+    int test[3][2] = {{1,2},{2,3},{3,4}};
+    int* test1[1] = {test};
+    for(int i = 0;i < 3;i++)
+    {
+        for(int j = 0;j < 2;j++)
+        {
+            printf("%d ",test1[0][i]);
+        }
+    }
 }
