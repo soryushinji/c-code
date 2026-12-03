@@ -7390,6 +7390,7 @@ int main()
     return 0;
 }
 #endif
+#if 0
 int main()
 {
     int arr1[5] = {1,2,3,4,5};
@@ -7417,6 +7418,8 @@ int main()
     }
     int test[3][2] = {{1,2},{2,3},{3,4}};
     int* test1[1] = {test};
+    int* test2[3] = {test[0],test[1],test[2]};
+    printf("test1 = ");
     for(int i = 0;i < 3;i++)
     {
         for(int j = 0;j < 2;j++)
@@ -7424,4 +7427,15 @@ int main()
             printf("%d ",test1[0][i]);
         }
     }
+    printf("\n");
+    printf("test2 = ");
+    for(int i = 0;i < 3;i++)
+    {
+        for(int j = 0;j < 2;j++)
+        {
+            printf("%d ",test2[i][j]);
+        }
+    }
+    printf("\n");    
 }
+#endif
