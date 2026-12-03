@@ -7401,7 +7401,17 @@ int main()
         printf("%p\n",arr[i]);
         for(int j = 0;j < 5 - i;j++)
         {
-            printf("%d ",*arr[i]);
+            printf("%d ",*(arr[i] + j));
+        }
+        printf("\n");
+        for(int j = 0;j < 5 - i;j++)
+        {
+            printf("%d ",arr[i][j]);
+        }
+        printf("\n");
+        for(int j = 0;j < 5 - i;j++)
+        {
+            printf("%d ",*(*(arr + i) + j));
         }
         printf("\n");
     }
