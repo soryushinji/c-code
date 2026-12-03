@@ -7333,6 +7333,7 @@ size_t my_strlen(char* p)
     return (size_t)(p - start);
 }
 #endif
+#if 0
 int main()
 {
     // int* p = NULL;
@@ -7350,4 +7351,18 @@ int main()
         printf("%d ",arr[i]);
     }
     return 0;
+}
+#endif
+void change(int* a);
+int main()
+{
+    int a = 10;
+    printf("a = %d\n",a);
+    change(&a);
+    printf("a = %d\n",a);
+    return 0;
+}
+void change(int* a)
+{
+    a += 10;
 }
