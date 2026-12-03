@@ -7375,6 +7375,7 @@ void change2(int* a)
     *a += 10;
 }
 #endif
+#if 0
 int main()
 {
     int a = 10;
@@ -7387,4 +7388,21 @@ int main()
     printf("%d %p %p\n",a,p,*pp);
     printf("%d %p %p\n",a,p,pp);
     return 0;
+}
+#endif
+int main()
+{
+    int arr1[5] = {1,2,3,4,5};
+    int arr2[4] = {2,3,4,5};
+    int arr3[3] = {3,4,5};
+    int* arr[3] = {arr1,arr2,arr3};
+    for(int i = 0;i < 3;i++)
+    {
+        printf("%p\n",arr[i]);
+        for(int j = 0;j < 5 - i;j++)
+        {
+            printf("%d ",*arr[i]);
+        }
+        printf("\n");
+    }
 }
