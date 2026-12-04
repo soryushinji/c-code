@@ -7536,9 +7536,28 @@ int main()
 }
 #endif
 //指针题2
+size_t sum_range(int* begin,int* end);
 int main()
 {
-    int arr[3] = {1,2,3};
+    int arr[6] = {1,2,3,4,5,6};
     printf("*(arr + 2) = %d , arr[2] = %d\n",*(arr + 2),arr[2]);
+    //用 `(arr+5)-arr` 求元素个数；写一个 `sum_range(begin, end)` 用关系运算 `<` 遍历求和
+    size_t r = sum_range(arr,arr + 5);
+    printf("(arr + 5) - arr = %zu\n",(unsigned)((arr + 5) - arr));
+    printf("(arr + 5) - arr 历遍求和= %zu\n",r);
+    //定义 `const int *q`，演示它能改指向（q = arr+1），并注释说明它不能改内容
+    const int* q = arr;
+    printf("改指向前:q = %p , *q = %d\n",q,*q);
+    q = arr + 1;
+    printf("改指向后:q = %p , *q = %d\n",q,*q);
     return 0;
+}
+size_t sum_range(int* begin,int* end)
+{
+    size_t num = 0;
+    for(int i = 0;i < end - begin;i++)
+    {
+        num += *(begin + i);
+    }
+    return num;
 }
