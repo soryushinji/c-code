@@ -7449,10 +7449,27 @@ int divi(int a,int b);
 int main()
 {
     void (*pr)() = menu;
+    int a,b,c,r;
+    int (*arr[5])(int a,int b) = {NULL,add,sub,mul,divi};
     do
     {
         pr();
-    } while (1);
+        printf("请输入选项 >> ");
+        scanf("%d",&a);
+        if(a > 0 && a < 5)
+        {
+            printf("请输入操作数 >> ");
+            scanf("%d %d",&b,&c);
+            int r = arr[a](b,c);
+            printf("%d\n",r);
+        }
+        else if(a == 0)
+        {}
+        else
+        {
+            printf("错误\n");
+        }
+    } while (a);
     
     return 0;
 }
