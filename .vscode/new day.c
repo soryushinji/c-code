@@ -7439,3 +7439,44 @@ int main()
     printf("\n");    
 }
 #endif
+//指针计算器
+//加法1，减法2，乘法3，除法4，退出0
+void menu();
+int add(int a,int b);
+int sub(int a,int b);
+int mul(int a,int b);
+int divi(int a,int b);
+int main()
+{
+    void (*pr)() = menu;
+    do
+    {
+        pr();
+    } while (1);
+    
+    return 0;
+}
+void menu()
+{
+    printf("--------------------------------------------------------\n");
+    printf("-------    add (1)     sub (2)    ----------------------\n");
+    printf("-------    mul (3)    divi (4)    ----------------------\n");
+    printf("-------   exit (0)                ----------------------\n");
+    printf("--------------------------------------------------------\n");
+}
+int add(int a,int b)
+{
+    return a + b;
+}
+int sub(int a,int b)
+{
+    return a - b;
+}
+int mul(int a,int b)
+{
+    return a * b;
+}
+int divi(int a,int b)
+{
+    return a / b;
+}
