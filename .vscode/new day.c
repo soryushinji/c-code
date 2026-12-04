@@ -7541,7 +7541,7 @@ int safe_divide(a, b);
 int main()
 {
     int arr[6] = {1,2,3,4,5,6};
-    printf("*(arr + 2) = %d , arr[2] = %d\n",*(arr + 2),arr[2]);
+    printf("*(arr + 2) = %d , 2[arr] = %d\n",*(arr + 2),2[arr]);
     //用 `(arr+5)-arr` 求元素个数；写一个 `sum_range(begin, end)` 用关系运算 `<` 遍历求和
     size_t s = sum_range(arr,arr + 5);
     printf("(arr + 5) - arr = %zu\n",(unsigned)((arr + 5) - arr));
@@ -7570,14 +7570,23 @@ int main()
     scanf("%d %d",&a,&b);
     t = safe_divide(a,b);
     printf("assert: %d",t);
+    //野指针三大成因
+    //1:指针未初始化
+    //2:指针越界访问
+    //3:指针指向的空间释放
+    //野指针四种规避
+    //1:指针及时初始化
+    //2:指针不要越界访问
+    //3:避免返回局部变量的地址
+    //4:指针不再使用时及时置NULL,指针使用前检查有效性
     return 0;
 }
 size_t sum_range(int* begin,int* end)
 {
     size_t num = 0;
-    for(int i = 0;i < end - begin;i++)
+    for(const int* p = begin;p < end;p++)
     {
-        num += *(begin + i);
+        num += *p;
     }
     return num;
 }
