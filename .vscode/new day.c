@@ -7500,3 +7500,19 @@ int divi(int a,int b)
     return a / b;
 }
 #endif
+//现在开始是10道指针测试题+2道综合题
+//指针题1
+int main()
+{
+    int a = 100;
+    char c = 'A';
+    double d = 3.14;
+    //给a c d各配一个指针
+    int* pra = &a;
+    char* prc = &c;
+    double* prd = &d;
+    //打印：a 与 *pra 的值、`pra == &a` 的结果
+    printf("a = %d , *pra = %d\n",a,*pra);
+    printf("%d",*pra == a);
+    return 0;
+}
