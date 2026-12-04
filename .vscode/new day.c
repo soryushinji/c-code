@@ -7502,6 +7502,7 @@ int divi(int a,int b)
 #endif
 //现在开始是10道指针测试题+2道综合题
 //指针题1
+#if 0
 int main()
 {
     int a = 100;
@@ -7513,23 +7514,35 @@ int main()
     double* prd = &d;
     //打印：a 与 *pra 的值、`pra == &a` 的结果
     printf("a = %d , *pra = %d\n",a,*pra);
-    printf("%d\n",*pra == a);
+    printf("%d\n",pra == &a);
     //c与*prc
     printf("c = %c , *prc = %c\n",c,*prc);
-    printf("%d\n",*prc == c);
+    printf("%d\n",prc == &c);
     //d与*prd
     printf("d = %.2lf , *prd = %.2lf\n",d,*prd);
-    printf("%d\n",*prd == d);
+    printf("%d\n",prd == &d);
     //打印三种指针的 sizeof（char*/int*/double*）
-    printf("*pra:%d\n",sizeof(pra));
-    printf("*prc:%d\n",sizeof(prc));
-    printf("*prd:%d\n",sizeof(prd));
-    //打印三种指针 `+1` 各自跳多少字节
-    printf("pra+1跳%d字节\n",(int*)(pra + 1) - (int*)pra);
-    printf("prc+1跳%d字节\n",(char*)(prc + 1) - (char*)prc);
-    printf("prd+1跳%d字节\n",(double*)(prd + 1) - (double*)prd);
+    printf("*pra:%zu\n",(unsigned)sizeof(pra));
+    printf("*prc:%zu\n",(unsigned)sizeof(prc));
+    printf("*prd:%zu\n",(unsigned)sizeof(prd));
+    //打印三种指针 `+1` 各自跳多少"字节"
+    printf("pra+1跳%d字节\n",(int)((char*)(pra + 1) - (char*)pra));
+    printf("prc+1跳%d字节\n",(int)((char*)(prc + 1) - (char*)prc));
+    printf("prd+1跳%d字节\n",(int)((char*)(prd + 1) - (char*)prd));
     //用 `*pra = 20;` 改 a，再打印 a
     *pra = 20;
     printf("a = %d\n",a);
+    return 0;
+}
+#endif
+//指针题2
+int main()
+{
+    int a = 10;
+    int b = 20;
+    const int* p = &a;
+    //*p = 10;
+    p = &b;
+    printf("a:%d , &a:%p , *p:%d , p:%p",a,&a,*p,p);
     return 0;
 }
