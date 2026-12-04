@@ -7441,6 +7441,7 @@ int main()
 #endif
 //指针计算器
 //加法1，减法2，乘法3，除法4，退出0
+#if 0
 void menu();
 int add(int a,int b);
 int sub(int a,int b);
@@ -7464,7 +7465,8 @@ int main()
             printf("%d\n",r);
         }
         else if(a == 0)
-        {}
+        { 
+        }
         else
         {
             printf("错误\n");
@@ -7497,3 +7499,4 @@ int divi(int a,int b)
 {
     return a / b;
 }
+#endif
