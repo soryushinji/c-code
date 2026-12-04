@@ -7538,11 +7538,7 @@ int main()
 //指针题2
 int main()
 {
-    int a = 10;
-    int b = 20;
-    const int* p = &a;
-    //*p = 10;
-    p = &b;
-    printf("a:%d , &a:%p , *p:%d , p:%p",a,&a,*p,p);
+    int arr[3] = {1,2,3};
+    printf("*(arr + 2) = %d , arr[2] = %d\n",*(arr + 2),arr[2]);
     return 0;
 }
