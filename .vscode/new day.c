@@ -7537,19 +7537,39 @@ int main()
 #endif
 //指针题2
 size_t sum_range(int* begin,int* end);
+int safe_divide(a, b);
 int main()
 {
     int arr[6] = {1,2,3,4,5,6};
     printf("*(arr + 2) = %d , arr[2] = %d\n",*(arr + 2),arr[2]);
     //用 `(arr+5)-arr` 求元素个数；写一个 `sum_range(begin, end)` 用关系运算 `<` 遍历求和
-    size_t r = sum_range(arr,arr + 5);
+    size_t s = sum_range(arr,arr + 5);
     printf("(arr + 5) - arr = %zu\n",(unsigned)((arr + 5) - arr));
-    printf("(arr + 5) - arr 历遍求和= %zu\n",r);
+    printf("(arr + 5) - arr 历遍求和= %zu\n",s);
     //定义 `const int *q`，演示它能改指向（q = arr+1），并注释说明它不能改内容
     const int* q = arr;
     printf("改指向前:q = %p , *q = %d\n",q,*q);
     q = arr + 1;
+    //*q =*(arr + 1)不行
     printf("改指向后:q = %p , *q = %d\n",q,*q);
+    //定义 `int *const r`，演示它能改内容（*r = 100），并注释说明它不能改指向
+    int* const r = arr;
+    printf("改指向前:r = %p , *r = %d\n",r,*r);
+    *r = 100;
+    //r = (arr + 1)不行
+    printf("改指向后:r = %p , *r = %d\n",r,*r);
+    //用 `int *danger = NULL;` + `if (danger == NULL)` 演示规避野指针
+    int* danger = NULL;
+    if(danger == NULL)
+    {
+        printf("野指针规避: 初始化为 NULL 并判空\n");
+    }
+    //写 `safe_divide(a, b)`，用 `assert(b != 0)` 保护；注释说明「野指针三大成因」与「四种规避」
+    int a,b,t;
+    printf("请输入除数和被除数:");
+    scanf("%d %d",&a,&b);
+    t = safe_divide(a,b);
+    printf("assert: %d",t);
     return 0;
 }
 size_t sum_range(int* begin,int* end)
@@ -7560,4 +7580,9 @@ size_t sum_range(int* begin,int* end)
         num += *(begin + i);
     }
     return num;
+}
+int safe_divide(a, b)
+{
+    assert(b != 0);
+    return a / b;
 }
