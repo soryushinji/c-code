@@ -7536,6 +7536,7 @@ int main()
 }
 #endif
 //指针题2
+#if 0
 size_t sum_range(int* begin,int* end);
 int safe_divide(a, b);
 int main()
@@ -7595,3 +7596,5 @@ int safe_divide(a, b)
     assert(b != 0);
     return a / b;
 }
+#endif
+//指针题3
