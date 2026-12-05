@@ -7598,3 +7598,30 @@ int safe_divide(a, b)
 }
 #endif
 //指针题3
+void swap_value(int a,int b);
+void swap_addr(int* a,int* b);
+int main()
+{
+    //写 `swap_value(int,int)`（值传递）与 `swap_addr(int*,int*)`（地址传递），main 里对比效果
+    int x = 3;
+    int y = 5;
+    swap_value(x,y);
+    printf("值传递后:x = %d , y = %d(没变)\n",x,y);
+    swap_addr(&x,&y);
+    printf("地址传递后:x = %d , y = %d(变了)\n",x,y);
+
+    return 0;
+}
+void swap_value(int a,int b)
+{
+    int num = a;
+    a = b;
+    b = a;
+}
+void swap_addr(int* a,int* b)
+{
+    int num = *a;
+    *a = *b;
+    *b = num;
+
+}
