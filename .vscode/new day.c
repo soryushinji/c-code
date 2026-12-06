@@ -7653,6 +7653,7 @@ size_t my_strlen(const char* s)
 }
 #endif
 //指针题4
+void fill_10(int arr[],int sz);
 int main()
 {
     //打印 `arr == &arr[0]`、`sizeof(arr)` 与 `sizeof(arr+0)`
@@ -7677,11 +7678,27 @@ int main()
         printf("%d ",*p);
         p++;
     }
-    p = arr[0];
+    p = arr;
     for(int i = 0;i < 5;i++)
     {
         printf("%d ",p[i]);
     }
     printf("\n");
+    //写 `fill10(int arr[], int sz)`：函数内打印 sizeof(arr)，并把全部元素改为 10
+    int sz = sizeof(arr) / sizeof(arr[0]);
+    fill_10(arr,sz);
+    printf("传参后: ");
+    for(int i = 0;i < 5;i++)
+    {
+        printf("%d ",arr[i]);
+    }
     return 0;
+}
+void fill_10(int arr[],int sz)
+{
+    printf("函数内 sizeof(arr)  = %zu (是指针)\n",(unsigned)sizeof(arr));
+    for(int i = 0;i < sz;i++)
+    {
+        arr[i] = 10;
+    }
 }
