@@ -7846,10 +7846,11 @@ int row_sum(const int *row, int n)
 }
 #endif
 //指针题8
-int add(int* a,int* b);
-int sub(int* a,int* b);
-int mul(int* a,int* b);
-int divi(int* a,int* b);
+#if 0
+int add(int a,int b);
+int sub(int a,int b);
+int mul(int a,int b);
+int divi(int a,int b);
 typedef int (*op_t)(int, int); 
 int op_index(char c);
 int main()
@@ -7869,32 +7870,32 @@ int main()
         }
         else
         {
-            printf("%d %c %d = %d",num1,c,num2,ops[r](&num1,&num2));
+            printf("%d %c %d = %d\n",num1,c,num2,ops[r](num1,num2));
         }
         num--;
     } while (num > 0);
     
     return 0;
 }
-int add(int* a,int* b)
+int add(int a,int b)
 {
-    return *a + *b;
+    return a + b;
 }
-int sub(int* a,int* b)
+int sub(int a,int b)
 {
-    return *a - *b;
+    return a - b;
 }
-int mul(int* a,int* b)
+int mul(int a,int b)
 {
-    return (*a) * (*b);
+    return a * b;
 }
-int divi(int* a,int* b)
+int divi(int a,int b)
 {
     if(b == 0)
     {
         return 0;
     }
-    return *a / *b;
+    return a / b;
 }
 int op_index(char c)
 {
@@ -7903,27 +7904,29 @@ int op_index(char c)
         case '+':
         {
             return 0;
-            break;
         }
         case '-':
         {
             return 1;
-            break;
         }
         case '*':
         {
             return 2;
-            break;
         }
         case '/':
         {
             return 3;
-            break;
         }
         default:
         {
             return -1;
-            break;
         }
     }
+}
+#endif
+//指针题9
+int main()
+{
+
+    return 0;
 }
