@@ -7812,12 +7812,27 @@ int main()
     int sum3 = row_sum(str[2],4);
     printf("每行和 : %d %d %d\n",sum1,sum2,sum3);
     int dst[4][3];
-
+    transpose(str,dst);
+    printf("转置: \n");
+    for(int i = 0;i < 4;i++)
+    {
+        for(int j = 0;j < 3;j++)
+        {
+            printf("%d ",dst[i][j]);
+        }
+        printf("\n");
+    }
     return 0;
 }
 void transpose(int (*str)[4],int (*dst)[3])
 {
-
+    for(int i = 0;i < 3;i++)
+    {
+        for(int j = 0;j < 4;j++)
+        {
+            dst[j][i] = str[i][j];
+        }
+    }
 }
 int row_sum(const int *row, int n)
 {
