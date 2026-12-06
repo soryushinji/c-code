@@ -7854,8 +7854,26 @@ typedef int (*op_t)(int, int);
 int op_index(char c);
 int main()
 {
+    char c;
+    int num;
+    int num1,num2;
     op_t ops[4] = {add,sub,mul,divi};
-
+    scanf("%d",&num);
+    do
+    {
+        scanf(" %c %d %d",&c,&num1,&num2);
+        int r = op_index(c);
+        if(r == -1)
+        {
+            printf("bad op: %c",c);
+        }
+        else
+        {
+            printf("%d %c %d = %d",num1,c,num2,ops[r](num1,num2));
+        }
+        num--;
+    } while (num > 1);
+    
     return 0;
 }
 int add(int* a,int* b)
@@ -7884,22 +7902,27 @@ int op_index(char c)
     {
         case '+':
         {
+            return 0;
             break;
         }
         case '-':
         {
+            return 1;
             break;
         }
         case '*':
         {
+            return 2;
             break;
         }
         case '/':
         {
+            return 3;
             break;
         }
         default:
         {
+            return -1;
             break;
         }
     }
