@@ -7802,6 +7802,7 @@ int main()
 }
 #endif
 //指针题7
+#if 0
 void transpose(int (*str)[4],int (*dst)[3]);
 int row_sum(const int *row, int n);
 int main()
@@ -7842,4 +7843,64 @@ int row_sum(const int *row, int n)
         sum += *(row + i);
     }
     return sum;
+}
+#endif
+//指针题8
+int add(int* a,int* b);
+int sub(int* a,int* b);
+int mul(int* a,int* b);
+int divi(int* a,int* b);
+typedef int (*op_t)(int, int); 
+int op_index(char c);
+int main()
+{
+    op_t ops[4] = {add,sub,mul,divi};
+
+    return 0;
+}
+int add(int* a,int* b)
+{
+    return *a + *b;
+}
+int sub(int* a,int* b)
+{
+    return *a - *b;
+}
+int mul(int* a,int* b)
+{
+    return (*a) * (*b);
+}
+int divi(int* a,int* b)
+{
+    if(b == 0)
+    {
+        return 0;
+    }
+    return *a / *b;
+}
+int op_index(char c)
+{
+    switch(c)
+    {
+        case '+':
+        {
+            break;
+        }
+        case '-':
+        {
+            break;
+        }
+        case '*':
+        {
+            break;
+        }
+        case '/':
+        {
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
