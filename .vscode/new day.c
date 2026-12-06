@@ -7956,7 +7956,8 @@ int main()
 //指针题9
 int cmp_int(int* a,int* b);
 int cmp_char(char* a,char* b);
-my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, const void*));
+static void swap_bytes(void *pa, void *pb, size_t sz);
+static int my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, const void*));
 int main()
 {
     int arr1[] = {5,2,9,1,7,3};
@@ -7978,6 +7979,15 @@ int main()
         printf("%s ",arr2[i]);
     }
     printf("\n");
+    int arr3[] = {5,2,9,1,7,3};
+    int r3 = sizeof(arr3) / sizeof(arr3[0]);
+    my_qsort(arr3,r3,sizeof(int),cmp_int);
+    printf("my_qsort 整数: ");
+    for(int i = 0;i < r3;i++)
+    {
+        printf("%d ",arr3[i]);
+    }
+    printf("\n");
     return 0;
 }
 int cmp_int(int* a,int* b)
@@ -7988,7 +7998,21 @@ int cmp_char(char* a,char* b)
 {
     return (int)*a - (int)*b;
 }
-my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, const void*))
+static void swap_bytes(void *pa, void *pb, size_t sz)
 {
-
+    unsigned char *p = (unsigned char *)pa;
+    unsigned char *q = (unsigned char *)pb;
+    while (sz--) {
+        unsigned char t = *p;
+        *p++ = *q;
+        *q++ = t;
+    }
+}
+static int my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, const void*))
+{
+    char *p = (char *)base;
+    for (size_t i = 0; i + 1 < n; i++)
+        for (size_t j = 0; j + 1 + i < n; j++)
+            if (cmp(p + j * sz, p + (j + 1) * sz) > 0)
+                swap_bytes(p + j * sz, p + (j + 1) * sz, sz);
 }
