@@ -7954,6 +7954,7 @@ int main()
 }
 #endif
 //指针题9
+#if 0
 int cmp_int(int* a,int* b);
 int cmp_char(char* a,char* b);
 static void swap_bytes(void *pa, void *pb, size_t sz);
@@ -8015,4 +8016,176 @@ static int my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, con
         for (size_t j = 0; j + 1 + i < n; j++)
             if (cmp(p + j * sz, p + (j + 1) * sz) > 0)
                 swap_bytes(p + j * sz, p + (j + 1) * sz, sz);
+}
+#endif
+#define MAX_WORDS     64
+#define MAX_WORD_LEN  31
+
+static char *words[MAX_WORDS];   // 保存每个不同单词的地址
+static int   counts[MAX_WORDS];  // 与 words 平行的次数数组
+
+/*
+ * 动态读取一行，去掉行末换行符。
+ * 不使用 strtok / sscanf / 拆词函数。
+ */
+static char *read_line(FILE *fp)
+{
+    size_t cap = 128;
+    size_t len = 0;
+    char *buf = (char *)malloc(cap);
+
+    if (!buf) return NULL;
+
+    while (1) {
+        if (cap - len < 2) {
+            size_t new_cap = cap * 2;
+            char *new_buf = (char *)realloc(buf, new_cap);
+            if (!new_buf) {
+                free(buf);
+                return NULL;
+            }
+            buf = new_buf;
+            cap = new_cap;
+        }
+
+        if (fgets(buf + len, (int)(cap - len), fp) == NULL) {
+            if (len == 0) {
+                free(buf);
+                return NULL;
+            }
+            break;
+        }
+
+        len += strlen(buf + len);
+
+        if (len > 0 && buf[len - 1] == '\n') {
+            buf[--len] = '\0';
+            return buf;
+        }
+
+        if (feof(fp)) break;
+    }
+
+    return buf;
+}
+
+/*
+ * qsort 比较函数：接收的是 int 下标的地址。
+ * 先解引用得到下标，再通过下标查 counts 和 words。
+ */
+static int cmp_idx(const void *pa, const void *pb)
+{
+    int a = *(const int *)pa;
+    int b = *(const int *)pb;
+
+    // 次数从多到少
+    if (counts[a] > counts[b]) return -1;
+    if (counts[a] < counts[b]) return 1;
+
+    // 次数相同，按单词字典序从小到大
+    return strcmp(words[a], words[b]);
+}
+
+int main(void)
+{
+    char *header = read_line(stdin);
+    if (!header) return 0;
+
+    int line_count = 0;
+    char *p = header;
+
+    while (*p == ' ' || *p == '\t') p++;
+    while (*p >= '0' && *p <= '9') {
+        line_count = line_count * 10 + (*p - '0');
+        p++;
+    }
+    free(header);
+
+    int nwords = 0;
+
+    for (int line_no = 0; line_no < line_count; ++line_no) {
+        char *line = read_line(stdin);
+        if (!line) break;
+
+        char *s = line;
+
+        while (*s) {
+            // 跳过非字母字符
+            while (*s && !isalpha((unsigned char)*s)) {
+                s++;
+            }
+            if (!*s) break;
+
+            char tmp[MAX_WORD_LEN + 1];
+            int len = 0;
+
+            // 扫描一个单词，并统一转小写
+            while (*s && isalpha((unsigned char)*s)) {
+                if (len < MAX_WORD_LEN) {
+                    tmp[len] = (char)tolower((unsigned char)*s);
+                    len++;
+                }
+                s++;
+            }
+            tmp[len] = '\0';
+
+            // 题目保证单词最长 31 个字母。
+            // 如果输入违反约束，这里只保留前 31 个字母。
+
+            // 查重
+            int found = -1;
+            for (int i = 0; i < nwords; ++i) {
+                if (strcmp(words[i], tmp) == 0) {
+                    found = i;
+                    break;
+                }
+            }
+
+            if (found >= 0) {
+                counts[found]++;
+            } else {
+                if (nwords >= MAX_WORDS) {
+                    fprintf(stderr, "too many distinct words\n");
+                    free(line);
+                    for (int i = 0; i < nwords; ++i) free(words[i]);
+                    return 1;
+                }
+
+                char *w = (char *)malloc((size_t)len + 1);
+                if (!w) {
+                    fprintf(stderr, "out of memory\n");
+                    free(line);
+                    for (int i = 0; i < nwords; ++i) free(words[i]);
+                    return 1;
+                }
+
+                memcpy(w, tmp, (size_t)len + 1);
+                words[nwords] = w;
+                counts[nwords] = 1;
+                nwords++;
+            }
+        }
+
+        free(line);
+    }
+
+    // 建立下标数组，排序的是下标，不搬动 words 本身
+    int idx[MAX_WORDS];
+    for (int i = 0; i < nwords; ++i) {
+        idx[i] = i;
+    }
+
+    qsort(idx, (size_t)nwords, sizeof(idx[0]), cmp_idx);
+
+    // 输出：单词 次数
+    for (int i = 0; i < nwords; ++i) {
+        int id = idx[i];
+        printf("%s %d\n", words[id], counts[id]);
+    }
+
+    for (int i = 0; i < nwords; ++i) {
+        free(words[i]);
+    }
+
+    return 0;
 }
