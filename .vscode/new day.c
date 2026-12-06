@@ -7955,6 +7955,7 @@ int main()
 #endif
 //指针题9
 int cmp_int(int* a,int* b);
+int cmp_char(char* a,char* b);
 my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, const void*));
 int main()
 {
@@ -7968,11 +7969,24 @@ int main()
         printf("%d ",arr1[i]);
     }
     printf("\n");
+    int r2 = sizeof(arr2) / sizeof(arr2[0]);
+    //printf("%d",r2);
+    qsort(arr2,r2,sizeof(char),cmp_char);
+    printf("qsort 字符串: ");
+    for(int i = 0;i < 3;i++)
+    {
+        printf("%s ",arr2[i]);
+    }
+    printf("\n");
     return 0;
 }
 int cmp_int(int* a,int* b)
 {
     return *a - *b;
+}
+int cmp_char(char* a,char* b)
+{
+    return (int)*a - (int)*b;
 }
 my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, const void*))
 {
