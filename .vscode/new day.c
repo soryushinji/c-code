@@ -7772,12 +7772,28 @@ int main()
     printf("*pp=NULL 后: p 是空指针? %d\n",*pp == NULL);
     //建 `char *names[3]`，用下标打印，再用二级指针 `char **cur` 遍历打印
     char *names[3] = {"C","C++","Java"};
-    printf("指针数组:");
+    printf("指针数组: ");
     for(int i = 0;i < 3;i++)
     {
         printf("%s ",names[i]);
     }
+    printf("\n");
+    char **cur[3] = {&names[0],&names[1],&names[2]};
+    printf("二级指针遍历: ");
+    for(int i = 0;i < 3;i++)
+    {
+        printf("%s ",**(cur + i));
+    }
+    printf("\n");
     //对比 `char s[] = "hello"` 与 `const char *sp = "hello"`：打印两者的 sizeof 与 strlen；
+    char s[] = "hello";
+    printf("字符数组: ");
+    printf("sizeof = %zu strlen = %zu\n",sizeof(s),strlen(s));
+    const char* sp = "hello";
+    printf("字符指针: ");
+    printf("sizeof = %zu strlen = %zu\n",sizeof(sp),strlen(sp));
     //修改 `s[0]='H'`，注释说明为什么 sp 不能改
+    s[0] = 'H';
+    printf("数组可改: %s(指针指向的字面量不可改)\n",s);
     return 0;
 }
