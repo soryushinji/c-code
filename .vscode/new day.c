@@ -7737,21 +7737,17 @@ int bubble_sort(int* p,int n)
     int round = 0;
     for(int i = 0;i < n;i++)
     {
-        for(int j = 0;j < n - i;j++)
+        for(int j = 0;j < n - i - 1;j++)
         {
-            if(*p > *(p + 1))
+            if(*(p + i) > *(p + j + 1))
             {
-                int num = *p;
-                *p = *(p + 1);
-                *(p + 1) = num;
+                int num = *(p + i);
+                *(p + i) = *(p + j + 1);
+                *(p + j + 1) = num;
                 flat = 1;
             }
         }
-        if(!flat)
-        {
-            
-        }
-        else
+        if(flat == 1)
         {
             round++;
         }
