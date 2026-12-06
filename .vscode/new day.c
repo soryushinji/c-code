@@ -7925,27 +7925,37 @@ int op_index(char c)
 }
 #endif
 //指针题10
-
+#if 0
 int main()
 {
     char arr[] = "abcdef"; 
     char *p = arr;
-    printf("sizeof(arr)=%d  strlen(arr)=%d\n",sizeof(arr),strlen(arr));
-    printf("sizeof(p)=%d    strlen(p)=%d\n",sizeof(p),strlen(p));
-    printf("sizeof(*p)=%d  sizeof(&arr)=%d  sizeof(arr+0)=%d  sizeof(&p)=%d\n",sizeof(*p),sizeof(&arr),sizeof(arr+0),sizeof(&p));
+    printf("sizeof(arr)=%zu  strlen(arr)=%zu\n",(unsigned)sizeof(arr),(unsigned)strlen(arr));
+    printf("sizeof(p)=%zu    strlen(p)=%zu\n",(unsigned)sizeof(p),(unsigned)strlen(p));
+    printf("sizeof(*p)=%zu  sizeof(&arr)=%zu  sizeof(arr+0)=%zu  sizeof(&p)=%zu\n",(unsigned)sizeof(*p),(unsigned)sizeof(&arr),(unsigned)sizeof(arr+0),(unsigned)sizeof(&p));
     int a[5] = {1,2,3,4,5};
     int *ptr = (int *)(&a + 1);
     printf("%d\n",*(ptr-1));
     //为什么会是5呢
     //我也不知道
-    int *rows[3] = {{1,2,3,4,5},{2,3,4,5},{3,4,5}};
+    int r1[] = {1,2,3,4,5};
+    int r2[] = {2,3,4,5};
+    int r3[] = {3,4,5};
+    int *rows[3] = {r1,r2,r3};
     for(int i = 0;i < 3;i++)
     {
         for(int j = 0;j < 5 - i;j++)
         {
-            printf("%d ",*((*rows + i) + j));
+            printf("%d ",*(rows[i] + j));
         }
         printf("\n");
     }
+    return 0;
+}
+#endif
+//指针题9
+int main()
+{
+
     return 0;
 }
