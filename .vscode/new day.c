@@ -7925,6 +7925,7 @@ int op_index(char c)
 }
 #endif
 //指针题9
+
 int main()
 {
 
