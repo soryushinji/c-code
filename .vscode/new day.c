@@ -7771,6 +7771,12 @@ int main()
     *pp = NULL;
     printf("*pp=NULL 后: p 是空指针? %d\n",*pp == NULL);
     //建 `char *names[3]`，用下标打印，再用二级指针 `char **cur` 遍历打印
+    char *names[3] = {"C","C++","Java"};
+    printf("指针数组:");
+    for(int i = 0;i < 3;i++)
+    {
+        printf("%s ",names[i]);
+    }
     //对比 `char s[] = "hello"` 与 `const char *sp = "hello"`：打印两者的 sizeof 与 strlen；
     //修改 `s[0]='H'`，注释说明为什么 sp 不能改
     return 0;
