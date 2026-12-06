@@ -7869,10 +7869,10 @@ int main()
         }
         else
         {
-            printf("%d %c %d = %d",num1,c,num2,ops[r](num1,num2));
+            printf("%d %c %d = %d",num1,c,num2,ops[r](&num1,&num2));
         }
         num--;
-    } while (num > 1);
+    } while (num > 0);
     
     return 0;
 }
