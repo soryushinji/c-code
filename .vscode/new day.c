@@ -7653,3 +7653,12 @@ size_t my_strlen(const char* s)
 }
 #endif
 //指针题4
+int main()
+{
+    //打印 `arr == &arr[0]`、`sizeof(arr)` 与 `sizeof(arr+0)`
+    int arr[] = {1,2,3,4,5};
+    printf("arr == &arr[0] ? %d\n",arr == &arr[0]);
+    printf("sizeof(arr) = %d\n",sizeof(arr));
+    printf("sizeof(arr + 0) = %d\n",sizeof(arr + 0));
+    return 0;
+}
