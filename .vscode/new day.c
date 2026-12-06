@@ -7660,5 +7660,7 @@ int main()
     printf("arr == &arr[0] ? %d\n",arr == &arr[0]);
     printf("sizeof(arr) = %d\n",sizeof(arr));
     printf("sizeof(arr + 0) = %d\n",sizeof(arr + 0));
+    //打印 `arr+1` 与 `&arr+1` 各跳多少字节
+    printf("步长: arr+1 跳 %d 字节, &arr+1 跳 %d 字节",(char*)((arr + 1) - (arr)),(char)((&arr + 1) - (&arr)));
     return 0;
 }
