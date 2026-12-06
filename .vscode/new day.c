@@ -7924,10 +7924,28 @@ int op_index(char c)
     }
 }
 #endif
-//指针题9
+//指针题10
 
 int main()
 {
-
+    char arr[] = "abcdef"; 
+    char *p = arr;
+    printf("sizeof(arr)=%d  strlen(arr)=%d\n",sizeof(arr),strlen(arr));
+    printf("sizeof(p)=%d    strlen(p)=%d\n",sizeof(p),strlen(p));
+    printf("sizeof(*p)=%d  sizeof(&arr)=%d  sizeof(arr+0)=%d  sizeof(&p)=%d\n",sizeof(*p),sizeof(&arr),sizeof(arr+0),sizeof(&p));
+    int a[5] = {1,2,3,4,5};
+    int *ptr = (int *)(&a + 1);
+    printf("%d\n",*(ptr-1));
+    //为什么会是5呢
+    //我也不知道
+    int *rows[3] = {{1,2,3,4,5},{2,3,4,5},{3,4,5}};
+    for(int i = 0;i < 3;i++)
+    {
+        for(int j = 0;j < 5 - i;j++)
+        {
+            printf("%d ",*((*rows + i) + j));
+        }
+        printf("\n");
+    }
     return 0;
 }
