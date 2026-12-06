@@ -7705,9 +7705,56 @@ void fill_10(int arr[],int sz)
 }
 #endif
 //指针题5
+int bubble_sort(int* p,int n);
 int main()
 {
-    int arr[7] = {1,2,3,4,5,6,7};
+    int arr1[8] = {8,7,6,5,4,3,2,1};
+    int arr2[8] = {1,2,3,4,5,8,7,6};
     //写 `int bubble_sort(int *p, int n)`：内层用 `*(p+j)` 比较与交换；一趟没交换就 break
+    //返回实际趟数（用于展示优化效果）
+    //排序两个数组：全逆序 `{8..1}` 和基本有序 `{1,2,3,4,5,8,7,6}`，打印趟数与结果
+    int n1 = sizeof(arr1) / sizeof(arr1[0]);
+    int n2 = sizeof(arr2) / sizeof(arr2[0]);
+    int r1 = bubble_sort(arr1,n1);
+    int r2 = bubble_sort(arr2,n2);
+    printf("全逆序: 趟数=%d 结果: ",r1);
+    for(int i = 0;i < n1;i++)
+    {
+        printf("%d ",arr1[i]);
+    }
+    printf("\n");
+    printf("基本有序: 趟数=%d 结果: ",r2);
+    for(int i = 0;i < n1;i++)
+    {
+        printf("%d ",arr2[i]);
+    }
+    printf("\n");
     return 0;
+}
+int bubble_sort(int* p,int n)
+{
+    int flat = 0;
+    int round = 0;
+    for(int i = 0;i < n;i++)
+    {
+        for(int j = 0;j < n - i;j++)
+        {
+            if(*p > *(p + 1))
+            {
+                int num = *p;
+                *p = *(p + 1);
+                *(p + 1) = num;
+                flat = 1;
+            }
+        }
+        if(!flat)
+        {
+            
+        }
+        else
+        {
+            round++;
+        }
+    }
+    return round;
 }
