@@ -7759,6 +7759,7 @@ int bubble_sort(int* p,int n)
 }
 #endif
 //指针题6
+#if 0
 int main()
 {
     int a = 10;
@@ -7794,6 +7795,36 @@ int main()
     printf("sizeof = %zu strlen = %zu\n",sizeof(sp),strlen(sp));
     //修改 `s[0]='H'`，注释说明为什么 sp 不能改
     s[0] = 'H';
+    //sp[0] = 'H';
+    //*sp[0] = 'H';
     printf("数组可改: %s(指针指向的字面量不可改)\n",s);
     return 0;
+}
+#endif
+//指针题7
+void transpose(int (*str)[4],int (*dst)[3]);
+int row_sum(const int *row, int n);
+int main()
+{
+    int str[3][4] = {{1,2,3,4},{5,6,7,8},{9,10,11,12}};
+    int sum1 = row_sum(str[0],4);
+    int sum2 = row_sum(str[1],4);
+    int sum3 = row_sum(str[2],4);
+    printf("每行和 : %d %d %d\n",sum1,sum2,sum3);
+    int dst[4][3];
+
+    return 0;
+}
+void transpose(int (*str)[4],int (*dst)[3])
+{
+
+}
+int row_sum(const int *row, int n)
+{
+    int sum = 0;
+    for(int i = 0;i < n;i++)
+    {
+        sum += *(row + i);
+    }
+    return sum;
 }
