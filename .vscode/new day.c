@@ -7653,6 +7653,7 @@ size_t my_strlen(const char* s)
 }
 #endif
 //指针题4
+#if 0
 void fill_10(int arr[],int sz);
 int main()
 {
@@ -7701,4 +7702,12 @@ void fill_10(int arr[],int sz)
     {
         arr[i] = 10;
     }
+}
+#endif
+//指针题5
+int main()
+{
+    int arr[7] = {1,2,3,4,5,6,7};
+    //写 `int bubble_sort(int *p, int n)`：内层用 `*(p+j)` 比较与交换；一趟没交换就 break
+    return 0;
 }
