@@ -7661,6 +7661,27 @@ int main()
     printf("sizeof(arr) = %d\n",sizeof(arr));
     printf("sizeof(arr + 0) = %d\n",sizeof(arr + 0));
     //打印 `arr+1` 与 `&arr+1` 各跳多少字节
-    printf("步长: arr+1 跳 %d 字节, &arr+1 跳 %d 字节",(char*)((arr + 1) - (arr)),(char)((&arr + 1) - (&arr)));
+    printf("步长: arr+1 跳 %d 字节, &arr+1 跳 %d 字节\n",(int)((char*)(arr + 1) - (char*)(arr)),(int)((char*)(&arr + 1) - (char*)(&arr)));
+    //用四种写法遍历数组：`a[i]`、`*(a+i)`、`*p++`、`p[0]
+    for(int i = 0;i < 5;i++)
+    {
+        printf("%d ",arr[i]);
+    }
+    for(int i = 0;i < 5;i++)
+    {
+        printf("%d ",*(arr + i));
+    }
+    int* p = arr;
+    for(int i = 0;i < 5;i++)
+    {
+        printf("%d ",*p);
+        p++;
+    }
+    p = arr[0];
+    for(int i = 0;i < 5;i++)
+    {
+        printf("%d ",p[i]);
+    }
+    printf("\n");
     return 0;
 }
