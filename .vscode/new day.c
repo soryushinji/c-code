@@ -7705,6 +7705,7 @@ void fill_10(int arr[],int sz)
 }
 #endif
 //指针题5
+#if 0
 int bubble_sort(int* p,int n);
 int main()
 {
@@ -7755,4 +7756,22 @@ int bubble_sort(int* p,int n)
         }
     }
     return round;
+}
+#endif
+//指针题6
+int main()
+{
+    int a = 10;
+    int* p = &a;
+    int** pp = &p;
+    //建 `int **pp = &p`；用 `**pp = 20` 改 a，用 `*pp = NULL` 改 p，并打印验证
+    printf("二级指针: **pp=%d\n",**pp);
+    **pp = 20;
+    printf("**pp=20 后: a=%d\n",a);
+    *pp = NULL;
+    printf("*pp=NULL 后: p 是空指针? %d\n",*pp == NULL);
+    //建 `char *names[3]`，用下标打印，再用二级指针 `char **cur` 遍历打印
+    //对比 `char s[] = "hello"` 与 `const char *sp = "hello"`：打印两者的 sizeof 与 strlen；
+    //修改 `s[0]='H'`，注释说明为什么 sp 不能改
+    return 0;
 }
