@@ -7598,6 +7598,7 @@ int safe_divide(a, b)
 }
 #endif
 //指针题3
+#if 0
 void swap_value(int a,int b);
 void swap_addr(int* a,int* b);
 size_t my_strlen(const char* s);
@@ -7611,12 +7612,12 @@ int main()
     swap_addr(&x,&y);
     printf("地址传递后:x = %d , y = %d(变了)\n",x,y);
     //写 `size_t my_strlen(const char *s)`，用指针遍历，不许调用 strlen
-    char arr1[3] = "abc";
+    char arr1[] = "abc";
     char arr2[] = "";
     char arr3[] = "hello world";
-    int r1 = my_strlen(arr1);
-    int r2 = my_strlen(arr2);
-    int r3 = my_strlen(arr3);
+    size_t r1 = my_strlen(arr1);
+    size_t r2 = my_strlen(arr2);
+    size_t r3 = my_strlen(arr3);
     printf("%zu %zu %zu",r1,r2,r3);
     return 0;
 }
@@ -7634,12 +7635,21 @@ void swap_addr(int* a,int* b)
 }
 size_t my_strlen(const char* s)
 {
-    size_t num = 0;
     //方法1
+    //size_t num = 0;
+    // while(*s != '\0')
+    // {
+    //     num++;
+    //     s++;
+    // }
+    //return num;
+    //方法2
+    const char* start = s;
     while(*s != '\0')
     {
-        num++;
         s++;
     }
-    return num;
+    return (size_t)(s - start);
 }
+#endif
+//指针题4
