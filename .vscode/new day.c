@@ -7971,7 +7971,7 @@ int main()
     printf("\n");
     int r2 = sizeof(arr2) / sizeof(arr2[0]);
     //printf("%d",r2);
-    qsort(arr2,r2,sizeof(char),cmp_char);
+    qsort(arr2,r2,sizeof(arr2[0]),cmp_char);
     printf("qsort 字符串: ");
     for(int i = 0;i < 3;i++)
     {
