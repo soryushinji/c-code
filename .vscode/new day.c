@@ -8018,6 +8018,7 @@ static int my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, con
                 swap_bytes(p + j * sz, p + (j + 1) * sz, sz);
 }
 #endif
+#if 0
 void print(int (*arr)[5], int r, int c)
 {
     int i= 0;
@@ -8035,5 +8036,13 @@ int main()
 {
     int arr[3][5] = { {1,2,3,4,5},{2,3,4,5,6},{3,4,5,6,7} };
     print(arr, 3, 5);
+    return 0;
+}
+#endif
+typedef unsigned int pd;
+int main()
+{
+    pd a = 1000;
+    printf("%zu\n",a);
     return 0;
 }
