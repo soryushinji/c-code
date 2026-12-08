@@ -8018,3 +8018,22 @@ static int my_qsort(void *base, size_t n, size_t sz, int (*cmp)(const void*, con
                 swap_bytes(p + j * sz, p + (j + 1) * sz, sz);
 }
 #endif
+void print(int (*arr)[5], int r, int c)
+{
+    int i= 0;
+    for (i= 0;i<r; i++)
+    {
+        int j = 0;
+        for (j= 0; j<c; j++)
+        {
+            printf("%d ", arr[i][j]);
+        }           
+        printf("\n");
+    }
+}
+int main()
+{
+    int arr[3][5] = { {1,2,3,4,5},{2,3,4,5,6},{3,4,5,6,7} };
+    print(arr, 3, 5);
+    return 0;
+}
