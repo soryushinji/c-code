@@ -1,3 +1,4 @@
+#define __USE_MINGW_ANSI_STDIO 1
 #include <stdio.h>
 #include<stdlib.h>
 #include<time.h>
@@ -8040,9 +8041,12 @@ int main()
 }
 #endif
 typedef unsigned int pd;
+typedef size_t ps;
 int main()
 {
     pd a = 1000;
-    printf("%zu\n",a);
+    ps b = 100;
+    printf("%u\n",a);
+    printf("%zu\n",b);
     return 0;
 }
