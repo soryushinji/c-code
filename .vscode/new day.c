@@ -8042,11 +8042,20 @@ int main()
 #endif
 typedef unsigned int pd;
 typedef size_t ps;
+typedef int (*pf)(int,int);
+int add(int a,int b);
 int main()
 {
     pd a = 1000;
     ps b = 100;
+    pf c = add;
+    int d = c(10,20);
     printf("%u\n",a);
     printf("%zu\n",b);
+    printf("%d\n",d);
     return 0;
+}
+int add(int a,int b)
+{
+    return a + b;
 }
