@@ -8086,7 +8086,7 @@ int main()
     int arr2[3][5] = {{4,2,1,5,3},{5,2,4,6,3},{4,6,3,7,5}};
     size_t sz2 = sizeof(arr2) / sizeof(arr2[0]);
     size_t r2 = sizeof(arr2[0]);
-    qsort(arr2,3,r2,cmp_2int);
+    qsort(arr2,sz2,r2,cmp_2int);
     for(int i = 0;i < 3;i++)
     {
         for(int j = 0;j < 5;j++)
