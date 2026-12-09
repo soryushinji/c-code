@@ -8040,6 +8040,7 @@ int main()
     return 0;
 }
 #endif
+#if 0
 typedef unsigned int pd;
 typedef size_t ps;
 typedef int (*pf)(int,int);
@@ -8058,4 +8059,36 @@ int main()
 int add(int a,int b)
 {
     return a + b;
+}
+#endif
+int cmp_int1(const void* p1,const void* p2);
+int cmp_int2(const void* p1,const void* p2);
+int main()
+{
+    int arr1[10] = {4,5,3,2,7,8,9,10,1,6};
+    size_t sz1 = sizeof(arr1) / sizeof(arr1[0]);
+    size_t r1 = sizeof(arr1[0]);
+    //升序
+    qsort(arr1,sz1,r1,cmp_int1);
+    for(int i = 0;i < sz1;i++)
+    {
+        printf("%d ",arr1[i]);
+    }
+    printf("\n");
+    //降序
+    qsort(arr1,sz1,r1,cmp_int2);
+    for(int i = 0;i < sz1;i++)
+    {
+        printf("%d ",arr1[i]);
+    }
+    printf("\n");
+    return 0;
+}
+int cmp_int1(const void* p1,const void* p2)
+{
+    return (*(int*)(p1) - *(int*)p2);
+}
+int cmp_int2(const void* p1,const void* p2)
+{
+    return (*(int*)(p2) - *(int*)p1);
 }
