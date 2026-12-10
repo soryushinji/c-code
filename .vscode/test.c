@@ -9,36 +9,40 @@
 #include<assert.h>
 int main()
 {
-    char arr[][32] = {'a','b','c'};
-    char* words[64];
-    int counts[64] = {0};
-    words[0] = arr[0];
-    counts[0]++;
-    arr[1][0] = 'd';
-    arr[1][1] = 'e';
-    arr[1][2] = 'f';
-    words[1] = arr[1];
-    counts[1]++;
-    printf("%s %s\n",words[0],words[1]);
-    printf("%d %d\n",counts[0],counts[1]);
-    //单词录入的问题解决
-    //怎么解决重复单词的问题
-    arr[2][0] = 'd';
-    arr[2][1] = 'e';
-    arr[2][2] = 'f';   
-    //循环全对比
-    for(int i = 0;i < 2;i++)
-    {
-        if(words[i] == arr[2])
-        {
-            counts[i]++;
-        }
-        else
-        {
-            words[2] = arr[2];
-            counts[2]++;
-        }
-    }
-    printf("%s %d\n",words[2],counts[2]);
+    // char arr[][32] = {'a','b','c'};
+    // char* words[64];
+    // int counts[64] = {0};
+    // words[0] = arr[0];
+    // counts[0]++;
+    // arr[1][0] = 'd';
+    // arr[1][1] = 'e';
+    // arr[1][2] = 'f';
+    // words[1] = arr[1];
+    // counts[1]++;
+    // printf("%s %s\n",words[0],words[1]);
+    // printf("%d %d\n",counts[0],counts[1]);
+    // //单词录入的问题解决
+    // //怎么解决重复单词的问题
+    // arr[2][0] = 'd';
+    // arr[2][1] = 'e';
+    // arr[2][2] = 'f';   
+    // //循环全对比
+    // for(int i = 0;i < 2;i++)
+    // {
+    //     if(words[i] == arr[2])
+    //     {
+    //         counts[i]++;
+    //     }
+    //     else
+    //     {
+    //         words[2] = arr[2];
+    //         counts[2]++;
+    //     }
+    // }
+    // printf("%s %d\n",words[2],counts[2]);
+    char arr[10][100];
+    int r = scanf("%s",arr[0]);
+    printf("%s %d\n",arr,r);
+    printf("%c %c %c",arr[0][0],arr[0][1],arr[0][2]);
     return 0;
 }

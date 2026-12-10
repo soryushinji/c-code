@@ -8181,7 +8181,7 @@ void swap(const void* p1,const void* p2,size_t width)
 #endif
 //词频统计器
 int input();//统计输入行数
-void row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32]);//记录每一行输入的文本
+int row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32]);//记录每一行输入的文本
 int main()
 {
     //输入
@@ -8203,12 +8203,19 @@ int main()
         return 0;
     }
     printf("开始输入%d行英文文本\n",num);
-    printf("逗号、空格都可当作分隔符\n");
+    printf("标点、空格都可当作分隔符(单词之间的任意标点均不录入)\n");
     while(round < num)//当round=num时结束
     {
         //输入每一行的文本
-        row_word(words,&bit,counts,&nut,(*arr));
-        round++;
+        int ops = row_word(words,&bit,counts,&nut,(*arr));
+        if(ops == -1)
+        {
+            return 0;
+        }
+        else
+        {
+            round++;
+        }  
     }
     return 0;
 }
@@ -8259,15 +8266,22 @@ int input()
     } while (flat);
     return num;
 }
-void row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32])
+int row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32])
 {
     int ch;
     int r = 0;
-    printf("%d\n",*bit);
     //开始一行的输入
     do
     {
-        //r = scanf("%s",arr[bit]);
+        r = scanf("%s",arr[*bit]);//bit表示输入单词(不重复)的个数
+        //好了,又是漫长的排查环节,哎
+        //找个机会看能不能把输入每个单词的这一环节做成个函数
+        if(r == EOF)//经典EOF
+        {
+            return -1;
+        }
+        //如果输入的是非字母
+        if
     } while (0);
     
 }
