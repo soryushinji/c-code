@@ -8180,17 +8180,36 @@ void swap(const void* p1,const void* p2,size_t width)
 }
 #endif
 //词频统计器
-int input();
+int input();//统计输入行数
+void row_word();//记录每一行输入的文本
 int main()
 {
     //输入
     int num = 0;
+    int round = 0;//记录输入的行数
+    char *words[64];//保存每个单词的地址
+    int bit = 0;//记录输入的单词个数
+    int counts[64];//保存对应的次数
+    int nut = 0;//记录每个单词出现的次数
+    char word[32];//录入输入的每个单词
+    int longth = 0;//记录每个单词的长度
     num = input();
-    do
+    if(num == -1)//输入EOF的情况
     {
-
-    } while (0);
-    
+        return -1;
+    }
+    else if(num == 0)//输入0
+    {
+        printf("未输入文本\n");
+        return 0;
+    }
+    printf("开始输入%d行英文文本\n",num);
+    printf("逗号、空格都当作分隔符\n");
+    while(round < num)//当round=num时结束
+    {
+        //输入每一行的文本
+        row_word();
+    }
     return 0;
 }
 int input()
@@ -8201,7 +8220,7 @@ int input()
     do
     {
         flat = 0;
-        printf("请输入读入英文文本的行数 >> ");
+        printf("请输入读入英文文本的行数(0直接退出) >> ");
         int r = scanf("%d",&num);
         //好久没写过这堆麻烦东西了
         //开始讨论各种情况
@@ -8234,8 +8253,13 @@ int input()
         if(num < 0)
         {
             flat = 1;
-            printf("错误,请输入正整数\n");
+            printf("错误,请输入非负数\n");
         }
         //现在应该是个合格的整数了
     } while (flat);
+    return num;
+}
+void row_word()
+{
+
 }
