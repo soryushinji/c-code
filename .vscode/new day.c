@@ -8218,13 +8218,10 @@ int input()
             while((ch = getchar()) != '\n' && ch != EOF) ;
             continue;
         }
-            //如果输入空格就把空格都清空
-            while(ch == ' ' || ch == '\t')
-            {
-                ch = getchar();
-            }
+        //如果输入空格就把空格都清空
+        while((ch = getchar()) == ' ' || ch == '\t') ;
         //输入数字加非字符(不包括空格,换行),如3.14 4a这样
-        if(((ch = getchar()) < '0' || ch > '9') && ch != '\n' && ch != ' ')
+        if((ch < '0' || ch > '9') && ch != '\n')
         {
 
             flat = 1;
