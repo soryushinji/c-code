@@ -8218,14 +8218,15 @@ int input()
             while((ch = getchar()) != '\n' && ch != EOF) ;
             continue;
         }
-        //允许输入整数后输入空格
-        while((ch = getchar()) == ' ' || ch == '\t')
-        {
-            
-        }
+            //如果输入空格就把空格都清空
+            while(ch == ' ' || ch == '\t')
+            {
+                ch = getchar();
+            }
         //输入数字加非字符(不包括空格,换行),如3.14 4a这样
-        if(((ch = getchar()) < '0' || ch > '9') && ch != '\n')
+        if(((ch = getchar()) < '0' || ch > '9') && ch != '\n' && ch != ' ')
         {
+
             flat = 1;
             printf("错误,整数后请不要输入任何非字符\n");
             //清空缓冲区
