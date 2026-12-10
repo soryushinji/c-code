@@ -8270,20 +8270,24 @@ int row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32])
 {
     int ch;
     int r = 0;
-    //开始一行的输入
+    //开始一个单词的输入
     do
     {
-        r = scanf("%s",arr[*bit]);//bit表示输入单词(不重复)的个数
+        //开始录入一个单词
+        ch = getchar();
         //好了,又是漫长的排查环节,哎
         //找个机会看能不能把输入每个单词的这一环节做成个函数
-        if(r == EOF)//经典EOF
+        if(ch == EOF)//经典EOF
         {
             return -1;
         }
-        //如果开头输入的是非字母
-        if(arr[*bit][0] < 'A' || (arr[*bit][0] > 'Z' && arr[*bit][0] < 'a') || arr[*bit][0] > 'z')
+        //如果输入的是非字母
+        if(ch < 'A' || (ch > 'Z' && ch < 'a') || ch > 'z')
         {
             printf("错误,请重新输入该行文本\n");
+            //经典清空缓冲区
+            //算了,等我洗个澡玩会游戏再来写吧
+            
         }
     } while (0);
     
