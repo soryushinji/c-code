@@ -8180,9 +8180,41 @@ void swap(const void* p1,const void* p2,size_t width)
 }
 #endif
 //词频统计器
-
+int input();
 int main()
 {
+    //输入
+    int num;
+    printf("请输入读入英文文本的行数 >> ");
+    num = input();
+    int r = scanf("%d",num);
+    printf("%d",r);
+    do
+    {
 
+    } while (0);
+    
     return 0;
+}
+int input()
+{
+    int ch;
+    int flat = 0;
+    do
+    {
+        int num;
+        int r = scanf("%d",&num);
+        //好久没写过这堆麻烦东西了
+        //开始讨论各种情况
+        //输入非数字
+        if(r != 0)
+        {
+            flat = 1;
+            printf("错误,请输入整数\n");
+            //清空缓冲区
+            while((ch = getchar) != '\n' && ch != EOF) 
+            ch = getchar();
+        }
+    } while (flat);
+    
 }
