@@ -9,17 +9,13 @@
 #include<assert.h>
 int main()
 {
-    char arr[32] = {'a','b','c'};
+    char arr[64][32] = {'a','b','c'};
     char* words[64];
-    words[0] = arr;
-    for(int i = 0;i < 32;i++)
-    {
-        arr[i] = '\0';
-    }
-    arr[0] = 'd';
-    arr[1] = 'e';
-    arr[2] = 'f';
-    words[1] = arr;
-    printf("%s %s",words[0],words[1]);
+    words[0] = arr[0];
+    // arr[0] = 'd';
+    // arr[1] = 'e';
+    // arr[2] = 'f';
+    // *words[1] = *arr;
+    printf("%s",words[0]);
     return 0;
 }
