@@ -8097,7 +8097,7 @@ int cmp_int2(const void* p1,const void* p2)
 int cmp_int(const void* p1,const void* p2);
 int cmp_str(const void* p1,const void* p2);
 //写一个自己的qsort函数
-void my_qsort(void *base, size_t n, size_t width, int (*cmp)(const void* p1, const void* p2));
+void my_qsort1(void *base, size_t n, size_t width, int (*cmp_int)(const void* p1, const void* p2));
 int cmp(const void* p1, const void* p2);
 void swap(const void* p1,const void* p2,size_t width);
 int main()
@@ -8122,17 +8122,22 @@ int main()
         printf("%s ",arr2[i]);
     }
     printf("\n");
-    //my_qsort
+    //my_qsort int
     int arr3[] = {5,2,9,1,7,3};
     size_t sz3 = sizeof(arr3) / sizeof(arr3[0]);
     size_t r3 = sizeof(arr3[0]);
     printf("my_qsort:");
-    my_qsort(arr3,sz1,r1,cmp);
+    my_qsort1(arr3,sz1,r1,cmp_int);
     for(int i = 0;i < sz1;i++)
     {
         printf("%d ",arr3[i]);
     }
     printf("\n");
+    //my_qsort char
+    char arr4[3][7] = {"banana","apple","cherry"};
+    size_t sz4 = sizeof(arr4) / sizeof(arr4[0]);
+    size_t r4 = sizeof(arr4[0]);
+        
     return 0;
 }
 int cmp_int(const void* p1,const void* p2)
@@ -8144,30 +8149,26 @@ int cmp_str(const void* p1,const void* p2)
 {
     return strcmp((const char*)p1,(const char*)p2);
 }
-void my_qsort(void *base, size_t n, size_t width, int (*cmp)(const void* p1, const void* p2))
+void my_qsort1(void *base, size_t n, size_t width, int (*cmp_int)(const void* p1, const void* p2))
 {
+    char* b = (char*)base;
     for(int i = 0;i < n;i++)
     {
-        int flat = cmp((char*)(base + i * width),(char*)(base + i * width + 1));
         for(int j = 0;j < n - i - 1;j++)
         {
-            if(flat > 0)
+            if(cmp(b + j * width,b + (j + 1) * width) > 0)
             {
-                swap((char*)(base + j * width),(char*)(base + j * width + 1),width);
+                swap(b + j * width,b + (j + 1) * width,width);
             }
         }
     }
-}
-int cmp(const void* p1, const void* p2)
-{
-    return *(int*)p1 - *(int*)p2;
 }
 void swap(const void* p1,const void* p2,size_t width)
 {
     for(int i = 0;i < width;i++)
     {
-        char num = *(char*)(p1 + i * width);
-        *(char*)(p1 + i * width) = *(char*)(p2 + i * width);
-        *(char*)(p2 + i * width) = num;
+        char num = *(char*)(p1 + i);
+        *(char*)(p1 + i) = *(char*)(p2 + i);
+        *(char*)(p2 + i) = num;
     }
 }
