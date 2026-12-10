@@ -8061,9 +8061,9 @@ int add(int a,int b)
     return a + b;
 }
 #endif
+#if 0
 int cmp_int1(const void* p1,const void* p2);
 int cmp_int2(const void* p1,const void* p2);
-int cmp_2int(const void* p1,const void* p2);
 int main()
 {
     int arr1[10] = {4,5,3,2,7,8,9,10,1,6};
@@ -8083,18 +8083,6 @@ int main()
         printf("%d ",arr1[i]);
     }
     printf("\n");
-    int arr2[3][5] = {{4,2,1,5,3},{5,2,4,6,3},{4,6,3,7,5}};
-    size_t sz2 = sizeof(arr2) / sizeof(arr2[0]);
-    size_t r2 = sizeof(arr2[0]);
-    qsort(arr2,sz2,r2,cmp_2int);
-    for(int i = 0;i < 3;i++)
-    {
-        for(int j = 0;j < 5;j++)
-        {
-            printf("%d ",arr2[i][j]);
-        }
-        printf("\n");
-    }
     return 0;
 }
 int cmp_int1(const void* p1,const void* p2)
@@ -8105,7 +8093,39 @@ int cmp_int2(const void* p1,const void* p2)
 {
     return (*(int*)(p2) - *(int*)p1);
 }
-int cmp_2int(const void* p1,const void* p2)
+#endif
+int cmp_int(const int* p1,const int* p2);
+int cmp_str(const char* p1,const char* p2);
+int main()
 {
-    return (*(int*)(p1) - *(int*)p2);
+    int arr1[] = {5,2,9,1,7,3};
+    char arr2[3][7] = {"banana","apple","cherry"};
+    size_t sz1 = sizeof(arr1) / sizeof(arr1[0]);
+    size_t r1 = sizeof(arr1[0]);
+    qsort(arr1,sz1,r1,cmp_int);
+    printf("qsort 整数:");
+    for(int i = 0;i < sz1;i++)
+    {
+        printf("%d ",arr1[i]);
+    }
+    printf("\n");\
+    size_t sz2 = sizeof(arr2) / sizeof(arr2[0]);
+    size_t r2 = sizeof(arr2[0]);
+    qsort(arr2,sz2,r2,cmp_str);
+    printf("qsort 字符串:");
+    for(int i = 0;i < sz2;i++)
+    {
+        printf("%s ",arr2[i]);
+    }
+    printf("\n");
+    return 0;
+}
+int cmp_int(const int* p1,const int* p2)
+{
+    //升序
+    return *(int*)(p1) - *(int*)(p2);
+}
+int cmp_str(const char* p1,const char* p2)
+{
+    return *(int*)(p1) - *(int*)(p2);
 }
