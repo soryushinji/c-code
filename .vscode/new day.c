@@ -8123,11 +8123,14 @@ int main()
     }
     printf("\n");
     //my_qsort
+    int arr3[] = {5,2,9,1,7,3};
+    size_t sz3 = sizeof(arr3) / sizeof(arr3[0]);
+    size_t r3 = sizeof(arr3[0]);
     printf("my_qsort:");
-    my_qsort(arr1,sz1,r1,cmp);
+    my_qsort(arr3,sz1,r1,cmp);
     for(int i = 0;i < sz1;i++)
     {
-        printf("%d ",arr1[i]);
+        printf("%d ",arr3[i]);
     }
     printf("\n");
     return 0;
@@ -8161,5 +8164,10 @@ int cmp(const void* p1, const void* p2)
 }
 void swap(const void* p1,const void* p2,size_t width)
 {
-
+    for(int i = 0;i < width;i++)
+    {
+        char num = *(char*)(p1 + i * width);
+        *(char*)(p1 + i * width) = *(char*)(p2 + i * width);
+        *(char*)(p2 + i * width) = num;
+    }
 }
