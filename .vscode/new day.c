@@ -8096,6 +8096,9 @@ int cmp_int2(const void* p1,const void* p2)
 #endif
 int cmp_int(const void* p1,const void* p2);
 int cmp_str(const void* p1,const void* p2);
+//写一个自己的qsort函数
+void my_qsort(void *base, size_t n, size_t width, int (*cmp)(const void* p1, const void* p2));
+int cmp(const void* p1, const void* p2);
 int main()
 {
     int arr1[] = {5,2,9,1,7,3};
@@ -8118,7 +8121,7 @@ int main()
         printf("%s ",arr2[i]);
     }
     printf("\n");
-    
+
     return 0;
 }
 int cmp_int(const void* p1,const void* p2)
@@ -8129,4 +8132,19 @@ int cmp_int(const void* p1,const void* p2)
 int cmp_str(const void* p1,const void* p2)
 {
     return strcmp((const char*)p1,(const char*)p2);
+}
+void my_qsort(void *base, size_t n, size_t width, int (*cmp)(const void* p1, const void* p2))
+{
+    for(int i = 0;i < n;i++)
+    {
+        int flat = cmp(*(int*)(base + i),*(int*)(base + i + 1));
+        for(int j = 0;j < n - i - 1;j++)
+        {
+
+        }
+    }
+}
+int cmp(const void* p1, const void* p2)
+{
+    return *(int*)p1 - *(int*)p2;
 }
