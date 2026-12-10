@@ -8219,9 +8219,9 @@ int input()
             continue;
         }
         //如果输入空格就把空格都清空
-        while((ch = getchar()) == ' ' || ch == '\t') ;
-        //输入数字加非字符(不包括空格,换行),如3.14 4a这样
-        if((ch < '0' || ch > '9') && ch != '\n')
+        while((ch = getchar()) == ' ' || ch == '\t' || ch == '\r') ;
+        //如果空格后面是非换行,如3   a,3 1这样的
+        if(ch != EOF && ch != '\n')
         {
 
             flat = 1;
@@ -8229,6 +8229,12 @@ int input()
             //清空缓冲区
             while(ch != '\n' && ch != EOF) ch = getchar();          
             continue; 
+        }
+        //如果num是负数
+        if(num < 0)
+        {
+            flat = 1;
+            printf("错误,请输入正整数\n");
         }
         //现在应该是个合格的整数了
     } while (flat);
