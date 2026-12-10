@@ -8094,8 +8094,8 @@ int cmp_int2(const void* p1,const void* p2)
     return (*(int*)(p2) - *(int*)p1);
 }
 #endif
-int cmp_int(const int* p1,const int* p2);
-int cmp_str(const char* p1,const char* p2);
+int cmp_int(const void* p1,const void* p2);
+int cmp_str(const void* p1,const void* p2);
 int main()
 {
     int arr1[] = {5,2,9,1,7,3};
@@ -8118,14 +8118,15 @@ int main()
         printf("%s ",arr2[i]);
     }
     printf("\n");
+    
     return 0;
 }
-int cmp_int(const int* p1,const int* p2)
+int cmp_int(const void* p1,const void* p2)
 {
     //升序
     return *(int*)(p1) - *(int*)(p2);
 }
-int cmp_str(const char* p1,const char* p2)
+int cmp_str(const void* p1,const void* p2)
 {
-    return *(int*)(p1) - *(int*)(p2);
+    return strcmp((const char*)p1,(const char*)p2);
 }
