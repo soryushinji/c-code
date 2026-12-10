@@ -8203,11 +8203,12 @@ int main()
         return 0;
     }
     printf("开始输入%d行英文文本\n",num);
-    printf("逗号、空格都当作分隔符\n");
+    printf("逗号、空格都可当作分隔符\n");
     while(round < num)//当round=num时结束
     {
         //输入每一行的文本
         row_word(words,&bit,counts,&nut,(*arr));
+        round++;
     }
     return 0;
 }
@@ -8260,9 +8261,13 @@ int input()
 }
 void row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32])
 {
+    int ch;
+    int r = 0;
+    printf("%d\n",*bit);
+    //开始一行的输入
     do
     {
-
+        //r = scanf("%s",arr[bit]);
     } while (0);
     
 }
