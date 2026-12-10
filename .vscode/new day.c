@@ -8185,10 +8185,16 @@ int main()
 {
     //输入
     int num;
-    printf("请输入读入英文文本的行数 >> ");
-    num = input();
-    int r = scanf("%d",num);
-    printf("%d",r);
+    int ch;
+    //printf("请输入读入英文文本的行数 >> ");
+    //num = input();
+    int r = scanf("%d",&num);
+    ch = getchar();
+    if(ch > '9' || ch < '0')
+    {
+        num = 67;
+    }
+    printf("%d,%d\n",r,num);
     do
     {
 
@@ -8215,6 +8221,8 @@ int input()
             while((ch = getchar) != '\n' && ch != EOF) 
             ch = getchar();
         }
+        //输入数字加非字符,如3.14 4a这样
+        
     } while (flat);
     
 }
