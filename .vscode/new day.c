@@ -8097,7 +8097,7 @@ int cmp_int2(const void* p1,const void* p2)
 int cmp_int(const void* p1,const void* p2);
 int cmp_str(const void* p1,const void* p2);
 //写一个自己的qsort函数
-void my_qsort1(void *base, size_t n, size_t width, int (*cmp_int)(const void* p1, const void* p2));
+void my_qsort(void *base, size_t n, size_t width, int (*cmp)(const void* p1, const void* p2));
 int cmp(const void* p1, const void* p2);
 void swap(const void* p1,const void* p2,size_t width);
 int main()
@@ -8108,7 +8108,7 @@ int main()
     size_t r1 = sizeof(arr1[0]);
     qsort(arr1,sz1,r1,cmp_int);
     printf("qsort 整数:");
-    for(int i = 0;i < sz1;i++)
+    for(size_t i = 0;i < sz1;i++)
     {
         printf("%d ",arr1[i]);
     }
@@ -8117,7 +8117,7 @@ int main()
     size_t r2 = sizeof(arr2[0]);
     qsort(arr2,sz2,r2,cmp_str);
     printf("qsort 字符串:");
-    for(int i = 0;i < sz2;i++)
+    for(size_t i = 0;i < sz2;i++)
     {
         printf("%s ",arr2[i]);
     }
@@ -8127,8 +8127,8 @@ int main()
     size_t sz3 = sizeof(arr3) / sizeof(arr3[0]);
     size_t r3 = sizeof(arr3[0]);
     printf("my_qsort:");
-    my_qsort1(arr3,sz1,r1,cmp_int);
-    for(int i = 0;i < sz1;i++)
+    my_qsort(arr3,sz3,r3,cmp_int);
+    for(size_t i = 0;i < sz1;i++)
     {
         printf("%d ",arr3[i]);
     }
@@ -8137,7 +8137,12 @@ int main()
     char arr4[3][7] = {"banana","apple","cherry"};
     size_t sz4 = sizeof(arr4) / sizeof(arr4[0]);
     size_t r4 = sizeof(arr4[0]);
-        
+    my_qsort(arr4,sz4,r4,cmp_str);
+    for(size_t i = 0;i < sz4;i++)
+    {
+        printf("%s ",arr4[i]);
+    }
+    printf("\n");   
     return 0;
 }
 int cmp_int(const void* p1,const void* p2)
@@ -8149,12 +8154,12 @@ int cmp_str(const void* p1,const void* p2)
 {
     return strcmp((const char*)p1,(const char*)p2);
 }
-void my_qsort1(void *base, size_t n, size_t width, int (*cmp_int)(const void* p1, const void* p2))
+void my_qsort(void *base, size_t n, size_t width, int (*cmp)(const void* p1, const void* p2))
 {
     char* b = (char*)base;
-    for(int i = 0;i < n;i++)
+    for(size_t i = 0;i < n;i++)
     {
-        for(int j = 0;j < n - i - 1;j++)
+        for(size_t j = 0;j < n - i - 1;j++)
         {
             if(cmp(b + j * width,b + (j + 1) * width) > 0)
             {
@@ -8165,7 +8170,7 @@ void my_qsort1(void *base, size_t n, size_t width, int (*cmp_int)(const void* p1
 }
 void swap(const void* p1,const void* p2,size_t width)
 {
-    for(int i = 0;i < width;i++)
+    for(size_t i = 0;i < width;i++)
     {
         char num = *(char*)(p1 + i);
         *(char*)(p1 + i) = *(char*)(p2 + i);
