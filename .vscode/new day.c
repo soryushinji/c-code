@@ -8184,17 +8184,8 @@ int input();
 int main()
 {
     //输入
-    int num;
-    int ch;
-    //printf("请输入读入英文文本的行数 >> ");
-    //num = input();
-    int r = scanf("%d",&num);
-    ch = getchar();
-    if(ch > '9' || ch < '0')
-    {
-        num = 67;
-    }
-    printf("%d,%d\n",r,num);
+    int num = 0;
+    num = input();
     do
     {
 
@@ -8204,25 +8195,34 @@ int main()
 }
 int input()
 {
-    int ch;
     int flat = 0;
+    int num;
+    int ch;
     do
     {
-        int num;
+        flat = 0;
+        printf("请输入读入英文文本的行数 >> ");
         int r = scanf("%d",&num);
         //好久没写过这堆麻烦东西了
         //开始讨论各种情况
         //输入非数字
-        if(r != 0)
+        if(r == 0 || r == EOF)
         {
             flat = 1;
             printf("错误,请输入整数\n");
             //清空缓冲区
-            while((ch = getchar) != '\n' && ch != EOF) 
-            ch = getchar();
+            while((ch = getchar()) != '\n' && ch != EOF) ;
+            continue;
         }
-        //输入数字加非字符,如3.14 4a这样
-        
+        //输入数字加非字符(不包括空格,换行),如3.14 4a这样
+        if(((ch = getchar()) < '0' || ch > '9') && ch != '\n')
+        {
+            flat = 1;
+            printf("错误,整数后请不要输入任何非字符\n");
+            //清空缓冲区
+            while(ch != '\n' && ch != EOF) ch = getchar;          
+            continue; 
+        }
+        //现在应该是个合格的整数了
     } while (flat);
-    
 }
