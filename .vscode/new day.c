@@ -8099,6 +8099,7 @@ int cmp_str(const void* p1,const void* p2);
 //写一个自己的qsort函数
 void my_qsort(void *base, size_t n, size_t width, int (*cmp)(const void* p1, const void* p2));
 int cmp(const void* p1, const void* p2);
+void swap(const void* p1,const void* p2,size_t width);
 int main()
 {
     int arr1[] = {5,2,9,1,7,3};
@@ -8111,7 +8112,7 @@ int main()
     {
         printf("%d ",arr1[i]);
     }
-    printf("\n");\
+    printf("\n");
     size_t sz2 = sizeof(arr2) / sizeof(arr2[0]);
     size_t r2 = sizeof(arr2[0]);
     qsort(arr2,sz2,r2,cmp_str);
@@ -8121,7 +8122,14 @@ int main()
         printf("%s ",arr2[i]);
     }
     printf("\n");
-
+    //my_qsort
+    printf("my_qsort:");
+    my_qsort(arr1,sz1,r1,cmp);
+    for(int i = 0;i < sz1;i++)
+    {
+        printf("%d ",arr1[i]);
+    }
+    printf("\n");
     return 0;
 }
 int cmp_int(const void* p1,const void* p2)
@@ -8137,14 +8145,21 @@ void my_qsort(void *base, size_t n, size_t width, int (*cmp)(const void* p1, con
 {
     for(int i = 0;i < n;i++)
     {
-        int flat = cmp(*(int*)(base + i),*(int*)(base + i + 1));
+        int flat = cmp((char*)(base + i * width),(char*)(base + i * width + 1));
         for(int j = 0;j < n - i - 1;j++)
         {
-
+            if(flat > 0)
+            {
+                swap((char*)(base + j * width),(char*)(base + j * width + 1),width);
+            }
         }
     }
 }
 int cmp(const void* p1, const void* p2)
 {
     return *(int*)p1 - *(int*)p2;
+}
+void swap(const void* p1,const void* p2,size_t width)
+{
+
 }
