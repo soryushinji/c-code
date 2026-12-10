@@ -8189,7 +8189,7 @@ int main()
     int round = 0;//记录输入的行数
     char *words[64];//保存每个单词的地址
     int bit = 0;//记录输入的单词个数
-    int counts[64];//保存对应的次数
+    int counts[64] = {0};//保存对应的次数
     int nut = 0;//记录每个单词出现的次数
     char word[32];//录入输入的每个单词
     int longth = 0;//记录每个单词的长度
