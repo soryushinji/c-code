@@ -8203,7 +8203,7 @@ int main()
         return 0;
     }
     printf("开始输入%d行英文文本\n",num);
-    printf("标点、空格都可当作分隔符(单词之间的任意标点均不录入)\n");
+    printf("标点、空格都可当作分隔符(单词之间至多只能有1个标点)\n");
     while(round < num)//当round=num时结束
     {
         //输入每一行的文本
@@ -8280,8 +8280,11 @@ int row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32])
         {
             return -1;
         }
-        //如果输入的是非字母
-        if
+        //如果开头输入的是非字母
+        if(arr[*bit][0] < 'A' || (arr[*bit][0] > 'Z' && arr[*bit][0] < 'a') || arr[*bit][0] > 'z')
+        {
+            printf("错误,请重新输入该行文本\n");
+        }
     } while (0);
     
 }
