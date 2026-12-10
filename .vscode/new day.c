@@ -8206,7 +8206,11 @@ int input()
         //好久没写过这堆麻烦东西了
         //开始讨论各种情况
         //输入非数字
-        if(r == 0 || r == EOF)
+        if(r == EOF)
+        {
+            return -1;
+        }
+        if(r == 0)
         {
             flat = 1;
             printf("错误,请输入整数\n");
@@ -8214,13 +8218,18 @@ int input()
             while((ch = getchar()) != '\n' && ch != EOF) ;
             continue;
         }
+        //允许输入整数后输入空格
+        while((ch = getchar()) == ' ' || ch == '\t')
+        {
+            
+        }
         //输入数字加非字符(不包括空格,换行),如3.14 4a这样
         if(((ch = getchar()) < '0' || ch > '9') && ch != '\n')
         {
             flat = 1;
             printf("错误,整数后请不要输入任何非字符\n");
             //清空缓冲区
-            while(ch != '\n' && ch != EOF) ch = getchar;          
+            while(ch != '\n' && ch != EOF) ch = getchar();          
             continue; 
         }
         //现在应该是个合格的整数了
