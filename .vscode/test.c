@@ -39,6 +39,6 @@ int main()
             counts[2]++;
         }
     }
-    printf("%s %d",words[2],counts[2]);
+    printf("%s %d\n",words[2],counts[2]);
     return 0;
 }

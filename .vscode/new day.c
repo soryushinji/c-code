@@ -8181,18 +8181,17 @@ void swap(const void* p1,const void* p2,size_t width)
 #endif
 //词频统计器
 int input();//统计输入行数
-void row_word();//记录每一行输入的文本
+void row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32]);//记录每一行输入的文本
 int main()
 {
     //输入
     int num = 0;
     int round = 0;//记录输入的行数
     char *words[64];//保存每个单词的地址
-    int bit = 0;//记录输入的单词个数
+    int bit = 0;//记录输入的单词(不重复)个数
     int counts[64] = {0};//保存对应的次数
     int nut = 0;//记录每个单词出现的次数
-    char word[32];//录入输入的每个单词
-    int longth = 0;//记录每个单词的长度
+    char arr[64][32];//录入输入的每个单词
     num = input();
     if(num == -1)//输入EOF的情况
     {
@@ -8208,7 +8207,7 @@ int main()
     while(round < num)//当round=num时结束
     {
         //输入每一行的文本
-        row_word();
+        row_word(words,&bit,counts,&nut,(*arr));
     }
     return 0;
 }
@@ -8259,7 +8258,11 @@ int input()
     } while (flat);
     return num;
 }
-void row_word()
+void row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32])
 {
+    do
+    {
 
+    } while (0);
+    
 }
