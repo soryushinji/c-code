@@ -8094,6 +8094,7 @@ int cmp_int2(const void* p1,const void* p2)
     return (*(int*)(p2) - *(int*)p1);
 }
 #endif
+#if 0
 int cmp_int(const void* p1,const void* p2);
 int cmp_str(const void* p1,const void* p2);
 //写一个自己的qsort函数
@@ -8176,4 +8177,12 @@ void swap(const void* p1,const void* p2,size_t width)
         *(char*)(p1 + i) = *(char*)(p2 + i);
         *(char*)(p2 + i) = num;
     }
+}
+#endif
+//词频统计器
+
+int main()
+{
+
+    return 0;
 }
