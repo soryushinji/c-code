@@ -8448,6 +8448,7 @@ int cmp_int(const void* p1,const void* p2)
 #endif
 //排序算法对照台
 int num_read(int arr[32],int r);
+typedef void (*sort_fn)(int *a, int n, long *cmp, long *swp);
 int main()
 {
     int ch;
@@ -8460,10 +8461,25 @@ int main()
     {
         return 0;
     }
+    //输入的数组复制4份,供四次排序使用
+    int arr1[32];
+    int arr2[32];
+    int arr3[32];
+    int arr4[32];
     for(int i = 0;i < num;i++)
     {
-        printf("%d ",arr[i]);
+        arr1[i] = arr[i];
+        arr2[i] = arr[i];
+        arr3[i] = arr[i];
+        arr4[i] = arr[i];
     }
+    long int cmp[5] = {0};
+    long int swp[5] = {0};
+    //开始四种排序(冒泡bubble、选择selection、插入insertion、快速quick)
+    sort_fn fns[4];
+    char* name[4] = {"bubble","selection","insertion","quick"};
+    //首先是冒泡排序bubble
+    sort_fn bubble(arr1,num,&cmp[1],&swp[1]);
     return 0;
 }
 int num_read(int arr[32],int r)
