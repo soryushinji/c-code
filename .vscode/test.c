@@ -44,6 +44,5 @@ int main()
     // int r = scanf("%s",arr[0]);
     // printf("%s %d\n",arr,r);
     // printf("%c %c %c",arr[0][0],arr[0][1],arr[0][2]);
-    printf("%d",'a' - 'A');
     return 0;
 }

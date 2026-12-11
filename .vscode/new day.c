@@ -8180,10 +8180,10 @@ void swap(const void* p1,const void* p2,size_t width)
 }
 #endif
 //词频统计器
-char *words[64];//保存每个单词的地址
-int bit = 0;//记录输入的单词(不重复)个数
-int counts[64] = {0};//保存对应的次数
-char arr[64][32];//录入输入的每个单词
+static char *words[64];//保存每个单词的地址
+static int bit = 0;//记录输入的单词(不重复)个数
+static int counts[64] = {0};//保存对应的次数
+static char arr[64][32];//录入输入的每个单词
 int input();//统计输入行数
 int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch);//录入并检查输入的这一行文本
 int cmp_int(const void* p1,const void* p2);
@@ -8231,7 +8231,7 @@ int main()
     {
         idx[i] = i;
     }
-    size_t r = sizoef(idx[0]);
+    size_t r = sizeof(idx[0]);
     qsort(idx,bit,r,cmp_int);//将counts排序
     //将排序后的counts通过idx与words一一对应
 
@@ -8430,5 +8430,5 @@ int cmp_int(const void* p1,const void* p2)
 {
     int a = *(int*)p1;
     int b = *(int*)p2;
-    counts[1]++;
+    return counts[a] - counts[b];
 }
