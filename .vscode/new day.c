@@ -8597,31 +8597,34 @@ void selection(int *a, int n, long *cmp, long *swp)
 void insertion(int *a, int n, long *cmp, long *swp)
 {
     int pin = 0;
-    for(int i = n - 1;i >= 0;i--)
+    for(int i = 1;i < n;i++)
     {
         pin = 0;
         int num = *(a + i);
         for(int j = i - 1;j >= 0;j--)
         {
-            if(*(a + i) < *(a + j))//右边的与左边的全体比较,如果左边的某一位比右边的大
+            if(num < *(a + j))//右边的与左边的全体比较,如果左边的某一位比右边的大
             {
                 //就往右挪一格
                 *(a + j + 1) = *(a + j);
                 (*swp)++;
                 pin++;
+                (*cmp)++;
             }
             //直到遇见不大于右边的某一位
             else//*(a + i) >= *(a + j)
             {
                 //停止往右挪
-                //把右边的这位插进去,查到不大于的这位后面
+                //把右边的这位插进去,插到不大于的这位后面,然后停止
                 *(a + j + 1) = num;
+                pin = 0;
+                (*cmp)++;
+                break;
             }
-            (*cmp)++;
         }
-        if(pin == 0)//一次都没有右挪,说明已排好
+        if(pin != 0)//说明没有遇见比右边小的,即到最后也没插进去
         {
-            break;
+            *(a + 0) = num;
         }
     }
 }
