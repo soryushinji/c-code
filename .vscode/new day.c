@@ -8544,8 +8544,10 @@ int num_read(int arr[32],int r)
 }
 void bubble(int *a, int n, long *cmp, long *swp)
 {
+    int pin = 0;
     for(int i = 0;i < n;i++)
     {
+        pin = 0;
         for(int j = 0;j < n - i - 1;j++)
         {
             if(*(a + j) > *(a + j + 1))
@@ -8555,9 +8557,14 @@ void bubble(int *a, int n, long *cmp, long *swp)
                 *(a + j + 1) = num;
                 //交换一次,swp+1
                 (*swp)++;
+                pin++;//看是否进行了关键字比较的针
             }
             //内层循环每进行一次,就进行一次关键字比较
             (*cmp)++;
+        }
+        if(pin == 0)//说明已经排完
+        {
+            break;
         }
     }
 }
