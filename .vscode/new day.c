@@ -8207,7 +8207,7 @@ int main()
     {
         int ch;
         //开始录入并检查
-        int ops = row_read(words,&bit,counts,*arr,&ch);
+        int ops = row_read(words,&bit,counts,arr,&ch);
         if(ops == -1)//输入EOF的情况
         {
             return 0;
@@ -8312,23 +8312,26 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
             r++;
             *ch = getchar();
         }
+        //字符数组要以\0结尾,否则无法正常打印
+        arr[*bit][r] = '\0';
         //到这一个单词录入完毕
         //然后将这个单词录入到words中
         //录入前要检查是否重复
         for(int i = 0;i < *bit;i++)
         {
-            if(words[i] == arr[*bit])//有重复的单词
+            if(strcmp(words[i],arr[*bit]) == 0)//有重复的单词
             {
                 counts[i]++;
                 pin = 1;//说明有重复单词的标记
             }
-        }
+        }//*bit不需要+1
         //检查完重复
         //再录入非重复单词
         if(pin == 0)//说明没有重复的单词
         {
             words[*bit] = arr[*bit];
             counts[*bit]++;
+            *bit++;//*bit需要+1
         }
         pin = 0;//针及时归零
         //好,到这里一个单词就录入完成了
@@ -8349,6 +8352,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
         while((*ch < 'A' || (*ch > 'Z' && *ch < 'a') || *ch > 'z') && (*ch != ' ' && *ch != '\r' && *ch != '\t'))
         {
             pin++;
+            *ch = getchar();
             //如果是a , ,a这种形式呢
             //就让进入下轮循环的是,a
             //然后再循环开头再检查一次就好
@@ -8362,7 +8366,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
             {
                 *ch = getchar();
             }
-            return -1;
+            return -2;
         }
         pin = 0;//针及时清零
         while(*ch == ' ' || *ch == '\t' || *ch == '\r')
@@ -8370,6 +8374,9 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
             *ch = getchar();
         }//再清除空格
         //到这里一个单词和它之后的间隔就解决了
+
+        //然后一些变量需归零
+        r = 0;
         //直到读到这一行末尾
         //即\n
         //结束循环
