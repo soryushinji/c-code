@@ -8573,22 +8573,24 @@ void selection(int *a, int n, long *cmp, long *swp)
     int pin = 0;
     for(int i = 0;i < n;i++)
     {
+        int min = i;
         pin = 0;
         for(int j = i + 1;j < n;j++)
         {
-            if(*(a + i) > *(a + j))
+            if(*(a + min) > *(a + j))
             {
-                int num = *(a + i);
-                *(a + i) = *(a + j);
-                *(a + j) = num;
-                (*swp)++;
+                min = j;
                 pin++;//检验是否排完
             }
             (*cmp)++;
         }
-        if(pin == 0)
+        if(pin != 0)
         {
-            break;
+            int num = *(a + i);
+            *(a + i) = *(a + min);
+            *(a + min) = num;
+            (*swp)++;
         }
+
     }
 }
