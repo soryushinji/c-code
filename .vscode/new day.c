@@ -8222,6 +8222,14 @@ int main()
             round++;
         }  
     }
+    //到这里说明输入录入都完成了
+    //就差输出和排序了还有单词转小写
+    //先把单词转小写
+    for(int i = 0;i < bit;i++)
+    {
+        //该怎么转小写呢
+    }
+
     return 0;
 }
 int input()
@@ -8291,9 +8299,18 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
             *ch = getchar();
         }
         //这是一行的输入,所以是输入的这一行先存到缓冲区了,再下一个函数检查并录入
-
+        //排除什么也没输入的情况
+        if(*ch == '\n')
+        {
+            return 1;
+        }
+        if(*ch == EOF)
+        {
+            return -1;
+        }
         //那么到了录入字母的环节了
         r = 0;//录入前r清零
+        //同时要转小写
         //检查是否有遗漏的标点,及输入标点多于1一个,不符合规定
         if((*ch < 'A' || (*ch > 'Z' && *ch < 'a') || *ch > 'z') && *ch != '\n')
         {
@@ -8308,9 +8325,21 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
         //排除了多余标点的情况,开始录入单词
         while((*ch >= 'A' && *ch <= 'Z') || (*ch >= 'a' && *ch <= 'z'))
         {
-            arr[*bit][r] = *ch;
-            r++;
-            *ch = getchar();
+            if(r < 31)
+            {
+                if(*ch >= 'A' && *ch <= 'Z')
+                {
+                    (*ch) -= 
+                }
+                arr[*bit][r] = *ch;
+                r++;
+                *ch = getchar();
+            }
+            else//r越界
+            {
+                r = 31;
+                break;
+            }
         }
         //字符数组要以\0结尾,否则无法正常打印
         arr[*bit][r] = '\0';
@@ -8329,9 +8358,16 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
         //再录入非重复单词
         if(pin == 0)//说明没有重复的单词
         {
-            words[*bit] = arr[*bit];
-            counts[*bit]++;
-            (*bit)++;//*bit需要+1
+            if(*bit < 63)//单词录入数小于64
+            {
+                words[*bit] = arr[*bit];
+                counts[*bit]++;
+                (*bit)++;//*bit需要+1
+            }
+            else
+            {
+                (*bit) = 63;//及时截断
+            }
         }
         pin = 0;//针及时归零
         //好,到这里一个单词就录入完成了
@@ -8349,7 +8385,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
             *ch = getchar();
         }
         //排查标点,至多只能输入一个标点
-        while((*ch < 'A' || (*ch > 'Z' && *ch < 'a') || *ch > 'z') && (*ch != ' ' && *ch != '\r' && *ch != '\t') && *ch != '\n')
+        while((*ch < 'A' || (*ch > 'Z' && *ch < 'a') || *ch > 'z') && (*ch != ' ' && *ch != '\r' && *ch != '\t') && *ch != '\n' && *ch != EOF)
         {
             pin++;
             *ch = getchar();
