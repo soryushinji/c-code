@@ -8180,17 +8180,18 @@ void swap(const void* p1,const void* p2,size_t width)
 }
 #endif
 //词频统计器
+char *words[64];//保存每个单词的地址
+int bit = 0;//记录输入的单词(不重复)个数
+int counts[64] = {0};//保存对应的次数
+char arr[64][32];//录入输入的每个单词
 int input();//统计输入行数
 int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch);//录入并检查输入的这一行文本
+int cmp_int(const void* p1,const void* p2);
 int main()
 {
     //输入
     int num = 0;
     int round = 0;//记录输入的行数
-    char *words[64];//保存每个单词的地址
-    int bit = 0;//记录输入的单词(不重复)个数
-    int counts[64] = {0};//保存对应的次数
-    char arr[64][32];//录入输入的每个单词
     num = input();
     if(num == -1)//输入EOF的情况
     {
@@ -8223,12 +8224,16 @@ int main()
         }  
     }
     //到这里说明输入录入都完成了
-    //就差输出和排序了还有单词转小写
-    //先把单词转小写
-    for(int i = 0;i < bit;i++)
+    //就差输出和排序了
+    //将counts排序的同时也要将words里对应的单词的位置随其改变
+    int idx[64];
+    for(int i = 0;i < 64;i++)
     {
-        //该怎么转小写呢
+        idx[i] = i;
     }
+    size_t r = sizoef(idx[0]);
+    qsort(idx,bit,r,cmp_int);//将counts排序
+    //将排序后的counts通过idx与words一一对应
 
     return 0;
 }
@@ -8329,7 +8334,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
             {
                 if(*ch >= 'A' && *ch <= 'Z')
                 {
-                    (*ch) -= 
+                    (*ch) += 32;
                 }
                 arr[*bit][r] = *ch;
                 r++;
@@ -8337,8 +8342,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
             }
             else//r越界
             {
-                r = 31;
-                break;
+                *ch = getchar();
             }
         }
         //字符数组要以\0结尾,否则无法正常打印
@@ -8422,4 +8426,9 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
         }        
     }while(1);
 }
-
+int cmp_int(const void* p1,const void* p2)
+{
+    int a = *(int*)p1;
+    int b = *(int*)p2;
+    counts[1]++;
+}
