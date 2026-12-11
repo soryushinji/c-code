@@ -8484,9 +8484,9 @@ int main()
     char* name[5] = {"nothing","bubble","selection","insertion","quick"};
     bubble(arr1,num,&cmp[1],&swp[1]);
     selection(arr2,num,&cmp[2],&swp[2]);
-    // insertion(arr3,num,&cmp[3],&swp[3]);
+    insertion(arr3,num,&cmp[3],&swp[3]);
     // quick(arr4,num,&cmp[4],&swp[4]);
-    printf("%s:%d %d",name[2],cmp[2],swp[2]);
+    printf("%s:%d %d",name[3],cmp[3],swp[3]);
     return 0;
 }
 int num_read(int arr[32],int r)
@@ -8592,5 +8592,36 @@ void selection(int *a, int n, long *cmp, long *swp)
             (*swp)++;
         }
 
+    }
+}
+void insertion(int *a, int n, long *cmp, long *swp)
+{
+    int pin = 0;
+    for(int i = n - 1;i >= 0;i--)
+    {
+        pin = 0;
+        int num = *(a + i);
+        for(int j = i - 1;j >= 0;j--)
+        {
+            if(*(a + i) < *(a + j))//右边的与左边的全体比较,如果左边的某一位比右边的大
+            {
+                //就往右挪一格
+                *(a + j + 1) = *(a + j);
+                (*swp)++;
+                pin++;
+            }
+            //直到遇见不大于右边的某一位
+            else//*(a + i) >= *(a + j)
+            {
+                //停止往右挪
+                //把右边的这位插进去,查到不大于的这位后面
+                *(a + j + 1) = num;
+            }
+            (*cmp)++;
+        }
+        if(pin == 0)//一次都没有右挪,说明已排好
+        {
+            break;
+        }
     }
 }
