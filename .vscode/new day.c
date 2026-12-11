@@ -8234,7 +8234,12 @@ int main()
     size_t r = sizeof(idx[0]);
     qsort(idx,bit,r,cmp_int);//将counts排序
     //将排序后的counts通过idx与words一一对应
-
+    //排序完成
+    printf("词频统计 >>\n");
+    for(int i = 0;i < bit;i++)
+    {
+        printf("%s %d\n",words[idx[i]],counts[idx[i]]);
+    }
     return 0;
 }
 int input()
@@ -8362,7 +8367,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
         //再录入非重复单词
         if(pin == 0)//说明没有重复的单词
         {
-            if(*bit < 63)//单词录入数小于64
+            if(*bit < 64)//单词录入数小于64
             {
                 words[*bit] = arr[*bit];
                 counts[*bit]++;
@@ -8430,5 +8435,12 @@ int cmp_int(const void* p1,const void* p2)
 {
     int a = *(int*)p1;
     int b = *(int*)p2;
-    return counts[a] - counts[b];
+    if(counts[a] != counts[b])
+    {
+        return counts[b] - counts[a];
+    }
+    else
+    {
+        return strcmp(words[a],words[b]);
+    }
 }
