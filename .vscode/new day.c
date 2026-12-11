@@ -8480,12 +8480,12 @@ int main()
     long int cmp[5] = {0};
     long int swp[5] = {0};
     //开始四种排序(冒泡bubble、选择selection、插入insertion、快速quick)
-    // sort_fn fns[4] = {bubble,selection,insertion,quick};
-    // char* name[4] = {"bubble","selection","insertion","quick"};
-    bubble(arr1,num,&cmp[1],&swp[1]);
-    selection(arr2,num,&cmp[2],&swp[2]);
-    insertion(arr3,num,&cmp[3],&swp[3]);
-    quick(arr4,num,&cmp[4],&swp[4]);
+    sort_fn fns[4] = {bubble,selection,insertion,quick};
+    char* name[4] = {"bubble","selection","insertion","quick"};
+    //bubble(arr1,num,&cmp[1],&swp[1]);
+    // selection(arr2,num,&cmp[2],&swp[2]);
+    // insertion(arr3,num,&cmp[3],&swp[3]);
+    // quick(arr4,num,&cmp[4],&swp[4]);
     return 0;
 }
 int num_read(int arr[32],int r)
@@ -8500,6 +8500,10 @@ int num_read(int arr[32],int r)
         if(ch == EOF)
         {
             return -1;
+        }
+        while(ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n')
+        {
+            ch = getchar();
         }
         if((ch < '0' || ch > '9') && ch != '\n' && ch != ' ' && ch != '\r' && ch != '\t')
         {
