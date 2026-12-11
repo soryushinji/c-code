@@ -8453,6 +8453,7 @@ void bubble(int *a, int n, long *cmp, long *swp);
 void selection(int *a, int n, long *cmp, long *swp);
 void insertion(int *a, int n, long *cmp, long *swp);
 void quick(int *a, int n, long *cmp, long *swp);
+int is_sorted(int *a,int num);
 int main()
 {
     int ch;
@@ -8480,13 +8481,24 @@ int main()
     long int cmp[5] = {0};
     long int swp[5] = {0};
     //开始四种排序(冒泡bubble、选择selection、插入insertion、快速quick)
-    //sort_fn fns[4] = {bubble,selection,insertion,quick};
+    sort_fn fns[4] = {bubble,selection,insertion,quick};
     char* name[5] = {"棍母","bubble","selection","insertion","quick"};
     bubble(arr1,num,&cmp[1],&swp[1]);
     selection(arr2,num,&cmp[2],&swp[2]);
     insertion(arr3,num,&cmp[3],&swp[3]);
     quick(arr4,num,&cmp[4],&swp[4]);
-    printf("%s:%d %d",name[4],cmp[4],swp[4]);
+    //开始校验结果
+    char* result[2] = {"OK","FAIL"};
+    int kin[5] = {0,1,2,3,4};
+    kin[1] = is_sorted(arr1,num);
+    kin[2] = is_sorted(arr2,num);
+    kin[3] = is_sorted(arr3,num);
+    kin[4] = is_sorted(arr4,num);
+    //开始打印菜单
+    for(int i = 1;i <= 4;i++)
+    {
+        printf("%s: cmp=%d swp=%d sorted=%s\n",name[i],cmp[i],swp[i],result[kin[i]]);
+    }
     return 0;
 }
 int num_read(int arr[32],int r)
@@ -8579,7 +8591,7 @@ void selection(int *a, int n, long *cmp, long *swp)
         {
             if(*(a + min) > *(a + j))
             {
-                min = j;
+                //min = j;
                 pin++;//检验是否排完
             }
             (*cmp)++;
@@ -8692,4 +8704,24 @@ void quick(int *a, int n, long *cmp, long *swp)
     quick((a + 0),pin,cmp,swp);
     //右半边递归
     quick((a + pin + 1),n - pin - 1,cmp,swp);
+}
+int is_sorted(int *a,int num)
+{
+    //判断排序后的是否是递增
+    int pin = 0;//判断数组是否递增的标志
+    for(int i = 1;i < num;i++)
+    {
+        if(*(a + i ) - *(a + i - 1) > 0)
+        {
+            pin++;
+        }
+    }
+    if(pin == num - 1)//说明数组中的每个元素都比前一个大
+    {
+        return 0;
+    }
+    else
+    {
+        return 1;
+    }
 }
