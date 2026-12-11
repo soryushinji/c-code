@@ -8180,6 +8180,7 @@ void swap(const void* p1,const void* p2,size_t width)
 }
 #endif
 //词频统计器
+#if 0
 static char *words[64];//保存每个单词的地址
 static int bit = 0;//记录输入的单词(不重复)个数
 static int counts[64] = {0};//保存对应的次数
@@ -8443,4 +8444,18 @@ int cmp_int(const void* p1,const void* p2)
     {
         return strcmp(words[a],words[b]);
     }
+}
+#endif
+//排序算法对照台
+int main()
+{
+    int arr[32];
+    int num;
+    scanf("%d",&num);
+    for(int i = 0;i < num;i++)
+    {
+        scanf("%d ",&arr[i]);
+    }
+
+    return 0;
 }
