@@ -8483,10 +8483,10 @@ int main()
     //sort_fn fns[4] = {bubble,selection,insertion,quick};
     char* name[5] = {"nothing","bubble","selection","insertion","quick"};
     bubble(arr1,num,&cmp[1],&swp[1]);
-    // selection(arr2,num,&cmp[2],&swp[2]);
+    selection(arr2,num,&cmp[2],&swp[2]);
     // insertion(arr3,num,&cmp[3],&swp[3]);
     // quick(arr4,num,&cmp[4],&swp[4]);
-    printf("%s:%d %d",name[1],cmp[1],swp[1]);
+    printf("%s:%d %d",name[2],cmp[2],swp[2]);
     return 0;
 }
 int num_read(int arr[32],int r)
@@ -8563,6 +8563,30 @@ void bubble(int *a, int n, long *cmp, long *swp)
             (*cmp)++;
         }
         if(pin == 0)//说明已经排完
+        {
+            break;
+        }
+    }
+}
+void selection(int *a, int n, long *cmp, long *swp)
+{
+    int pin = 0;
+    for(int i = 0;i < n;i++)
+    {
+        pin = 0;
+        for(int j = i + 1;j < n;j++)
+        {
+            if(*(a + i) > *(a + j))
+            {
+                int num = *(a + i);
+                *(a + i) = *(a + j);
+                *(a + j) = num;
+                (*swp)++;
+                pin++;//检验是否排完
+            }
+            (*cmp)++;
+        }
+        if(pin == 0)
         {
             break;
         }
