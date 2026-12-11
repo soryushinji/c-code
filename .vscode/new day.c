@@ -8480,12 +8480,13 @@ int main()
     long int cmp[5] = {0};
     long int swp[5] = {0};
     //开始四种排序(冒泡bubble、选择selection、插入insertion、快速quick)
-    sort_fn fns[4] = {bubble,selection,insertion,quick};
-    char* name[4] = {"bubble","selection","insertion","quick"};
-    //bubble(arr1,num,&cmp[1],&swp[1]);
+    //sort_fn fns[4] = {bubble,selection,insertion,quick};
+    char* name[5] = {"nothing","bubble","selection","insertion","quick"};
+    bubble(arr1,num,&cmp[1],&swp[1]);
     // selection(arr2,num,&cmp[2],&swp[2]);
     // insertion(arr3,num,&cmp[3],&swp[3]);
     // quick(arr4,num,&cmp[4],&swp[4]);
+    printf("%s:%d %d",name[1],cmp[1],swp[1]);
     return 0;
 }
 int num_read(int arr[32],int r)
@@ -8540,4 +8541,23 @@ int num_read(int arr[32],int r)
         num++;
     }while(num < r);
     return 0;
+}
+void bubble(int *a, int n, long *cmp, long *swp)
+{
+    for(int i = 0;i < n;i++)
+    {
+        for(int j = 0;j < n - i - 1;j++)
+        {
+            if(*(a + j) > *(a + j + 1))
+            {
+                int num = *(a + j);
+                *(a + j) = *(a + j + 1);
+                *(a + j + 1) = num;
+                //交换一次,swp+1
+                (*swp)++;
+            }
+            //内层循环每进行一次,就进行一次关键字比较
+            (*cmp)++;
+        }
+    }
 }
