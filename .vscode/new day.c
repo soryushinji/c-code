@@ -8485,7 +8485,7 @@ int main()
     bubble(arr1,num,&cmp[1],&swp[1]);
     selection(arr2,num,&cmp[2],&swp[2]);
     insertion(arr3,num,&cmp[3],&swp[3]);
-    // quick(arr4,num,&cmp[4],&swp[4]);
+    quick(arr4,num,&cmp[4],&swp[4]);
     printf("%s:%d %d",name[4],cmp[4],swp[4]);
     return 0;
 }
@@ -8630,32 +8630,66 @@ void insertion(int *a, int n, long *cmp, long *swp)
 }
 void quick(int *a, int n, long *cmp, long *swp)
 {
-    while(1)
+    //递归结束的条件
+    if(n <= 1)
     {
-        int zero = 0;
-        int i = 1;
-        int j = n - 1;
-        int num = *(a + 0);
-        while(i < j)
-        {
-            if(num > *(a + j))
-            {
-                *(a + zero) = *(a + j);
-                (*swp)++;
-            }
-            (*cmp)++;
-            j--;
-            if(num < *(a + i))
-            {
-                *(a + j + 1) = *(a + i);
-                (*swp)++;
-            }
-            (*cmp)++;
-            i++;
-        }
-        //将基准填入坑中
-        *(a + i) = num;
-        quick(a,i,cmp,swp);
-        quick((a + i + 1),i - 1,cmp,swp);
+        return;
     }
+    int i = 0;
+    int j = n - 1;
+    int r = 0;//判断右指针是否停的标志
+    int l = 1;//判断左指针是否停的标志
+    int num = *(a + 0);//存放基准
+    int pin = 0;//存放坑的位置,坑的起始位置为0
+    while(i < j)//先右,在左,依次循环
+    {
+        //坑都是从位置0开始
+        //先右指针
+        if(l == 1)//说明上轮左指针过了
+        {
+            if(num > *(a + j))//停
+            {   
+                *(a + i) = *(a + j);
+                pin = j;//坑的位置为j
+                (*cmp)++;
+                (*swp)++;
+                i++;//原本坑的位置填上了,下轮左指针往右移一格
+                r = 1;
+            }
+            else//过
+            {
+                (*cmp)++;
+                r = 0;
+                j--;
+            }
+        }
+        //左指针
+        if(r == 1)//说明右指针过了
+        {
+            if(num < *(a + i))//停
+            {
+                *(a + j) = *(a + i);
+                pin = i;//坑的位置为i
+                (*cmp)++;
+                (*swp)++;
+                j--;//原本坑的位置填上了,下轮右指针往右移一格
+                l = 1;
+            }
+            else//过
+            {
+                (*cmp)++;
+                l = 0;
+                i++;
+            }
+        }
+    }//至此一轮完结
+    *(a + pin) = num;//基准归位
+    //pin就是最后坑的位置
+    //接下来就是递归
+    //递归分为两半
+    //递归结束的条件是left >= right 就返回
+    //左半边递归
+    quick((a + 0),pin,cmp,swp);
+    //右半边递归
+    quick((a + pin + 1),n - pin - 1,cmp,swp);
 }
