@@ -8181,7 +8181,8 @@ void swap(const void* p1,const void* p2,size_t width)
 #endif
 //词频统计器
 int input();//统计输入行数
-int row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32]);//记录每一行输入的文本
+int row_print(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32],int* ch);//输入每一行输入的文本
+int row_read(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32],int* ch);//录入并检查输入的这一行文本
 int main()
 {
     //输入
@@ -8191,7 +8192,7 @@ int main()
     int bit = 0;//记录输入的单词(不重复)个数
     int counts[64] = {0};//保存对应的次数
     int nut = 0;//记录每个单词出现的次数
-    char arr[64][32];//录入输入的每个单词
+    char arr[100000][32];//录入输入的每个单词
     num = input();
     if(num == -1)//输入EOF的情况
     {
@@ -8206,11 +8207,19 @@ int main()
     printf("标点、空格都可当作分隔符(单词之间至多只能有1个标点)\n");
     while(round < num)//当round=num时结束
     {
+        int ch;
         //输入每一行的文本
-        int ops = row_word(words,&bit,counts,&nut,(*arr));
-        if(ops == -1)
+        int ops1 = row_print(words,&bit,counts,&nut,(*arr),&ch);
+        //开始录入并检查
+        int ops2 = row_read(words,&bit,counts,&nut,(*arr),&ch);
+        if(ops1 == -1)//输入EOF的情况
         {
             return 0;
+        }
+        else if(ops2 == -1)//说明录入的过程中发现了非法输入
+        {
+            //这一行重新输入
+            continue;
         }
         else
         {
@@ -8266,14 +8275,12 @@ int input()
     } while (flat);
     return num;
 }
-int row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32])
+int row_print(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32],int* ch)
 {
-    int ch;
-    int r = 0;
-    //开始一个单词的输入
+    //开始一行单词的输入
     do
     {
-        //开始录入一个单词
+        //开始录入一行文本
         ch = getchar();
         //好了,又是漫长的排查环节,哎
         //找个机会看能不能把输入每个单词的这一环节做成个函数
@@ -8281,14 +8288,122 @@ int row_word(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32])
         {
             return -1;
         }
+        //允许开头输入空格
+        while(ch == ' ' || ch == '\t' || ch == '\r')
+        {
+            ch = getchar();
+        }
         //如果输入的是非字母
         if(ch < 'A' || (ch > 'Z' && ch < 'a') || ch > 'z')
         {
             printf("错误,请重新输入该行文本\n");
             //经典清空缓冲区
             //算了,等我洗个澡玩会游戏再来写吧
-            
+            while(ch != '\n' && ch != EOF)
+            {
+                ch = getchar();
+            }
+            continue;
         }
-    } while (0);
+        //接下来呢,排除了第一个是非字母的情况
+        //第一个是字母,不管中间输入的字母,然后输入标点
+        //这是一行的输入,所以是输入的这一行先存到缓冲区了,再下一个函数检查并录入
+        //那么检查的就交给下一个函数
+        //所以怎么结束循环呢
+    } while (1);
     
 }
+int row_read(char* words[64],int* bit,int* counts[64],int* nut,char (*arr)[32],int* ch)
+{
+    int r = 0;//录入单词的每个字母
+    int pin = 0;//作为检查特殊情况的针
+    do
+    {
+        //那么到了录入字母的环节了
+        r = 0;//录入前r清零
+        //检查是否有遗漏的标点,及输入标点多于1一个,不符合规定
+        if(ch < 'A' || (ch > 'Z' && ch < 'a') || ch > 'z')
+        {
+            printf("错误,单词之间至多只能输入一个标点,请重新输入该行!\n");
+            //清空缓冲区
+            while(ch != '\n' && ch != EOF)
+            {
+                ch = getchar();
+            }
+            return -1;
+        }
+        //排除了多余标点的情况,开始录入单词
+        while((ch > 'A' && ch < 'Z') || (ch > 'a' && ch < 'z'))
+        {
+            arr[*bit][r] = ch;
+            r++;
+            ch = getchar();
+        }
+        //到这一个单词录入完毕
+        //然后将这个单词录入到words中
+        //录入前要检查是否重复
+        for(int i = 0;i < *bit;i++)
+        {
+            if(words[i] == arr[*bit])//有重复的单词
+            {
+                counts[i]++;
+                pin = 1;//说明有重复单词的标记
+            }
+        }
+        //检查完重复
+        //再录入非重复单词
+        if(pin == 0)//说明没有重复的单词
+        {
+            words[*bit] = arr[*bit];
+            counts[*bit]++;
+        }
+        pin = 0;//针及时归零
+        //好,到这里一个单词就录入完成了
+        //现在跳过单词中间的空格或标点
+        //好吧,这个简单的程序无法排除随便输入的字母,如atza这种随便输入的
+        //又或者a/,./.,anba,这种
+        //所以起码规定,所谓的单词与单词之间要么输入空格
+        //要么那些标点至多只能输入一个
+        //所以允许的间隔形式有a a或a/a或a, a或a ,a
+        //现在开始清空单词之间的东西
+        //不符合规定的要重新输入这一行
+        //允许输入空格
+        while(ch == ' ' || ch == '\t' || ch == '\r')
+        {
+            ch = getchar();
+        }
+        //排查标点,至多只能输入一个标点
+        while((ch < 'A' || (ch > 'Z' && ch < 'a') || ch > 'z') && (ch != ' ' || ch != '\r' || ch != '\t'))
+        {
+            pin++;
+            //如果是a , ,a这种形式呢
+            //就让进入下轮循环的是,a
+            //然后再循环开头再检查一次就好
+            //是a,, a这种只要连续输入两个标点就能判断出非法输入,从而重新开始
+        }
+        if(pin > 1)//说明检查到了不止一个标点
+        {
+            printf("错误,单词之间至多只能输入一个标点,请重新输入该行!\n");
+            //清空缓冲区
+            while(ch != '\n' && ch != EOF)
+            {
+                ch = getchar();
+            }
+            return -1;
+        }
+        pin = 0;//针及时清零
+        while(ch == ' ' || ch == '\t' || ch == '\r')
+        {
+            ch = getchar();
+        }//再清除空格
+        //到这里一个单词和它之后的间隔就解决了
+        //直到读到这一行末尾
+        //即\n
+        //结束循环
+        if(ch == '\n')
+        {
+            break;
+        }        
+    }while(1);
+}
+
