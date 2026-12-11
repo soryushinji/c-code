@@ -8275,10 +8275,10 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
 {
     int r = 0;//录入单词的每个字母
     int pin = 0;//作为检查特殊情况的针
+    *ch = getchar();
     do
     {
         //开始录入一行文本
-        *ch = getchar();
         //好了,又是漫长的排查环节,哎
         //找个机会看能不能把输入每个单词的这一环节做成个函数
         if(*ch == EOF)//经典EOF
@@ -8295,7 +8295,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
         //那么到了录入字母的环节了
         r = 0;//录入前r清零
         //检查是否有遗漏的标点,及输入标点多于1一个,不符合规定
-        if(*ch < 'A' || (*ch > 'Z' && *ch < 'a') || *ch > 'z')
+        if((*ch < 'A' || (*ch > 'Z' && *ch < 'a') || *ch > 'z') && *ch != '\n')
         {
             printf("错误,单词之间至多只能输入一个标点,请重新输入该行!\n");
             //清空缓冲区
@@ -8331,7 +8331,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
         {
             words[*bit] = arr[*bit];
             counts[*bit]++;
-            *bit++;//*bit需要+1
+            (*bit)++;//*bit需要+1
         }
         pin = 0;//针及时归零
         //好,到这里一个单词就录入完成了
@@ -8349,7 +8349,7 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
             *ch = getchar();
         }
         //排查标点,至多只能输入一个标点
-        while((*ch < 'A' || (*ch > 'Z' && *ch < 'a') || *ch > 'z') && (*ch != ' ' && *ch != '\r' && *ch != '\t'))
+        while((*ch < 'A' || (*ch > 'Z' && *ch < 'a') || *ch > 'z') && (*ch != ' ' && *ch != '\r' && *ch != '\t') && *ch != '\n')
         {
             pin++;
             *ch = getchar();
@@ -8382,9 +8382,8 @@ int row_read(char* words[64],int* bit,int counts[64],char (*arr)[32],int* ch)
         //结束循环
         if(*ch == '\n')
         {
-            break;
+            return 1;
         }        
     }while(1);
-    return 1;
 }
 
