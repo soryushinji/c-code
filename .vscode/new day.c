@@ -8447,6 +8447,7 @@ int cmp_int(const void* p1,const void* p2)
 }
 #endif
 //排序算法对照台
+#if 0
 int num_read(int arr[32],int r);
 typedef void (*sort_fn)(int *a, int n, long *cmp, long *swp);
 void bubble(int *a, int n, long *cmp, long *swp);
@@ -8493,16 +8494,20 @@ int main()
     {
         (fns[i])(sarr[i],num,&cmp[i + 1],&swp[i + 1]);
     }
-    (fns[0])(arr1,num,&cmp[1],&swp[1]);
-    (fns[1])(arr2,num,&cmp[2],&swp[2]);
-    (fns[2])(arr3,num,&cmp[3],&swp[3]);
-    (fns[3])(arr4,num,&cmp[4],&swp[4]);
+    // (fns[0])(arr1,num,&cmp[1],&swp[1]);
+    // (fns[1])(arr2,num,&cmp[2],&swp[2]);
+    // (fns[2])(arr3,num,&cmp[3],&swp[3]);
+    // (fns[3])(arr4,num,&cmp[4],&swp[4]);
     //开始校验结果
     char* result[2] = {"OK","FAIL"};
-    kin[1] = is_sorted(arr1,num);
-    kin[2] = is_sorted(arr2,num);
-    kin[3] = is_sorted(arr3,num);
-    kin[4] = is_sorted(arr4,num);
+    // kin[1] = is_sorted(arr1,num);
+    // kin[2] = is_sorted(arr2,num);
+    // kin[3] = is_sorted(arr3,num);
+    // kin[4] = is_sorted(arr4,num);
+    for(int i = 0;i < 4;i++)
+    {
+        kin[i + 1] = is_sorted(sarr[i],num);
+    }
     //开始打印菜单
     for(int i = 1;i <= 4;i++)
     {
@@ -8734,3 +8739,5 @@ int is_sorted(int *a,int num)
         return 1;
     }
 }
+#endif
+//数组与指针笔试题解析
