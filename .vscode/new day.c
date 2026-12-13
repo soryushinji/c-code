@@ -8740,4 +8740,5 @@ int is_sorted(int *a,int num)
     }
 }
 #endif
-//数组与指针笔试题解析
+//指针运算笔试题解析
+
