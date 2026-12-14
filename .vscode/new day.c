@@ -8819,8 +8819,66 @@ size_t my_strlen(char* a)
 }
 #endif
 //题2
+void convergePtr(const int* a,int target,int r1);
+void fastSlowPtr(int* a,int x,int r2);
 int main()
 {
-
+    //相向
+    int arr1[6] = {1,3,4,6,8,9};
+    int target = 10;
+    int r1 = sizeof(arr1) / sizeof(arr1[0]);
+    printf("数组: ");
+    for(int i = 0;i < r1;i++)
+    {
+        printf("%d ",arr1[i]);
+    }
+    printf(",target=10\n");
+    convergePtr(arr1,target,r1);
+    //快慢
+    int arr2[6] = {1,3,1,4,1,5};
+    int x = 1;
+    int r2 = sizeof(arr2) / sizeof(arr2[0]);
+    printf("数组: ");
+    for(int i = 0;i < r2;i++)
+    {
+        printf("%d ",arr2[i]);
+    }
+    printf(",x=1\n");
+    fastSlowPtr(arr2,x,r2);
+    char arr3[] = "abcabcbb";
     return 0;
+}
+void convergePtr(const int* a,int target,int r1)
+{
+    for(int i = 0;i < r1;i++)
+    {
+        for(int j = r1 - 1;j > i;j++)
+        {
+            if((*(a + i) + *(a + j)) == target)
+            {
+                printf("两数之和: 下标 %d 和 %d(%d + %d)\n",i,j,*(a + i),*(a + j));
+                return ;
+            }
+        }
+    }
+}
+void fastSlowPtr(int* a,int x,int r2)
+{
+    for(int i = 0;i < r2;i++)
+    {
+        if(*(a + i) == x)
+        {
+            for(int j = i;j < r2 - 1;j++)
+            {  
+               *(a + j) = *(a + j + 1); 
+               r2--;
+            }
+        }
+    }
+    printf("删除后: ");
+    for(int i = 0;i < r2;i++)
+    {
+        printf("%d ",*(a + i));
+    }
+    printf(",新长度 %d\n",r2);
 }
