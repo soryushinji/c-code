@@ -8772,6 +8772,15 @@ int main()
     {
         printf("小端\n");
     }
+    //指针算术
+    int* arr1[5] = {1,2,3,4,5};
+    char* arr2 = "hello";
+    //打印 int* 加 1 前进几字节
+    printf("int* 加 1: %zu\n",(char*)(arr1 + 1) - (char*)(arr1));
+    //char* 加 1 前进几字节
+    printf("char* 加 1: %zu",(arr2 + 1) - arr2);
+    //同一数组内两个指针相减得到的元素个数
+
     return 0;
 }
 void swap_value(int x,int y)
