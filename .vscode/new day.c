@@ -8754,12 +8754,23 @@ int main()
     swap_addr(&x,&y);
     printf("swap 指针版后: x=%d y=%d(换了)\n",x,y);
     //字节级看内存并判断大小端
-    size_t* a = sizeof(int);
-    printf("int 1 的 4 个字节(sizeof(int)=4):");
-    for(int i = 0;i < 4;i++)
+    int a = 1;
+    unsigned char* p = (unsigned char*)&a;
+    unsigned int n = (unsigned)sizeof(a);
+    printf("int %d 的 %zu 个字节(sizeof(int)=4):",a,n);
+    for(int i = 0;i < n;i++)
     {
-        unsigned char* b = *(a + i);
-        printf("%02x ",*b);
+        printf("%02x ",p[i]);
+    }
+    printf("\n");
+    printf("本机:");
+    if(*p == 1)
+    {
+        printf("大端\n");
+    }
+    else if(*p == 0)
+    {
+        printf("小端\n");
     }
     return 0;
 }
