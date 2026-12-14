@@ -8742,8 +8742,36 @@ int is_sorted(int *a,int num)
 #endif
 //30综合题指针篇
 //题1
+void swap_value(int x,int y);
+void swap_addr(int* x,int* y);
 int main()
 {
-
+    //值传递 vs 指针传递
+    int x = 3;
+    int y = 5;
+    swap_value(x,y);
+    printf("swap 值版后: x=%d y=%d(没换)\n",x,y);
+    swap_addr(&x,&y);
+    printf("swap 指针版后: x=%d y=%d(换了)\n",x,y);
+    //字节级看内存并判断大小端
+    size_t* a = sizeof(int);
+    printf("int 1 的 4 个字节(sizeof(int)=4):");
+    for(int i = 0;i < 4;i++)
+    {
+        unsigned char* b = *(a + i);
+        printf("%02x ",*b);
+    }
     return 0;
+}
+void swap_value(int x,int y)
+{
+    int num = x;
+    x = y;
+    y = num;
+}
+void swap_addr(int* x,int* y)
+{
+    int num = *x;
+    *x = *y;
+    *y = num;
 }
