@@ -8863,17 +8863,37 @@ int main()
 }
 void convergePtr(const int* a,int target,int r1)
 {
-    for(int i = 0;i < r1;i++)
+    // for(int i = 0;i < r1;i++)
+    // {
+    //     for(int j = r1 - 1;j > i;j--)
+    //     {
+    //         if((*(a + i) + *(a + j)) == target)
+    //         {
+    //             printf("两数之和: 下标 %d 和 %d(%d + %d)\n",i,j,*(a + i),*(a + j));
+    //             return ;
+    //         }
+    //     }
+    // }
+    // printf("两数之和: 下标 %d 和 %d\n",-1,-1);
+    int l = 0;
+    int r = r1 - 1;
+    while(l < r)
     {
-        for(int j = r1 - 1;j > i;j++)
+        if(*(a + l) + *(a + r) == target)
         {
-            if((*(a + i) + *(a + j)) == target)
-            {
-                printf("两数之和: 下标 %d 和 %d(%d + %d)\n",i,j,*(a + i),*(a + j));
-                return ;
-            }
+            printf("两数之和: 下标 %d 和 %d(%d + %d)\n",l,r,*(a + l),*(a + r));
+            return ;
+        }
+        if(l % 2 == 0)
+        {
+            l++;
+        }
+        else
+        {
+            r--;
         }
     }
+    printf("两数之和: 下标 %d 和 %d\n",-1,-1);
 }
 void fastSlowPtr(int* a,int x,int r2)
 {
