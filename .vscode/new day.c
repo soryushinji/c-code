@@ -8744,6 +8744,7 @@ int is_sorted(int *a,int num)
 //题1
 void swap_value(int x,int y);
 void swap_addr(int* x,int* y);
+size_t my_strlen(char* a);
 int main()
 {
     //值传递 vs 指针传递
@@ -8781,7 +8782,16 @@ int main()
     printf("char* 加 1: %zu\n",(arr2 + 1) - arr2);
     //同一数组内两个指针相减得到的元素个数
     printf("p2 - p1 = %zu\n",(arr1 + 5) - arr1);
-    
+    //同一数组四种遍历
+    int* pa = arr1;
+    for(int i = 0;i < 5;i++)
+    {
+        printf("%d %d %d\n",arr1[i],*(arr1 + i),*pa);
+        pa++;
+    }
+    //my_strlen
+    size_t r = my_strlen(arr1);
+    printf("%zu\n",r);
     return 0;
 }
 void swap_value(int x,int y)
@@ -8795,4 +8805,13 @@ void swap_addr(int* x,int* y)
     int num = *x;
     *x = *y;
     *y = num;
+}
+size_t my_strlen(char* a)
+{
+    char* start = a;
+    while(*a != '\0')
+    {
+        a++;
+    }
+    return (char*)(a) - (char*)start;
 }
