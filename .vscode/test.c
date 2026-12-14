@@ -60,9 +60,15 @@ int main()
 //     }
     // int arr[3][5] = {{1,2,3,4,5},{2,3,4,5,6},{3,4,5,6,7}};
     // int (*p)[5] = arr;
-    int a = 0;
-    int* p = &a;
-    scanf("%d",p);
-    printf("%d\n",a);
+    // int a = 0;
+    // int* p = &a;
+    // scanf("%d",p);
+    // printf("%d\n",a);
+        char alpha[26];
+    for(int i = 0;i < 26;i++)
+    {
+        alpha[i] = 'a' + i;
+        printf("%c ",alpha[i]);
+    }
     return 0;
 }

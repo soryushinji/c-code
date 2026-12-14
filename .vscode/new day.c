@@ -8821,6 +8821,7 @@ size_t my_strlen(char* a)
 //题2
 void convergePtr(const int* a,int target,int r1);
 void fastSlowPtr(int* a,int x,int r2);
+void slideWin(const char* a,int s);
 int main()
 {
     //相向
@@ -8845,7 +8846,11 @@ int main()
     }
     printf(",x=1\n");
     fastSlowPtr(arr2,x,r2);
-    char arr3[] = "abcabcbb";
+    //滑动窗口
+    char str1[] = "abcabcbb";
+    char str2[] = "abba";
+    char str3[] = "bbbbb";
+
     return 0;
 }
 void convergePtr(const int* a,int target,int r1)
@@ -8871,8 +8876,8 @@ void fastSlowPtr(int* a,int x,int r2)
             for(int j = i;j < r2 - 1;j++)
             {  
                *(a + j) = *(a + j + 1); 
-               r2--;
             }
+            r2--;
         }
     }
     printf("删除后: ");
@@ -8881,4 +8886,14 @@ void fastSlowPtr(int* a,int x,int r2)
         printf("%d ",*(a + i));
     }
     printf(",新长度 %d\n",r2);
+}
+void slideWin(const char* a,int s)
+{
+    //生成计数数组
+    char alpha[26];
+    for(int i = 0;i < 26;i++)
+    {
+        alpha[i] = 'a' + i;
+        printf("%c ",alpha[i]);
+    }
 }
