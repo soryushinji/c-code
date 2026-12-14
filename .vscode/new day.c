@@ -8740,5 +8740,10 @@ int is_sorted(int *a,int num)
     }
 }
 #endif
-//指针运算笔试题解析
+//30综合题指针篇
+//题1
+int main()
+{
 
+    return 0;
+}

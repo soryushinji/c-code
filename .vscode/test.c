@@ -60,6 +60,9 @@ int main()
 //     }
     // int arr[3][5] = {{1,2,3,4,5},{2,3,4,5,6},{3,4,5,6,7}};
     // int (*p)[5] = arr;
-
+    int a = 0;
+    int* p = &a;
+    scanf("%d",p);
+    printf("%d\n",a);
     return 0;
 }
