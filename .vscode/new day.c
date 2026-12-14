@@ -8848,9 +8848,17 @@ int main()
     fastSlowPtr(arr2,x,r2);
     //滑动窗口
     char str1[] = "abcabcbb";
+    int s1 = strlen(str1);
+    printf("字符串: %s -> ",str1);
+    slideWin(str1,s1);
     char str2[] = "abba";
+    int s2 = strlen(str2);
+    printf("字符串: %s -> ",str2);
+    slideWin(str2,s2);
     char str3[] = "bbbbb";
-
+    int s3 = strlen(str3);
+    printf("字符串: %s -> ",str3);
+    slideWin(str3,s3);
     return 0;
 }
 void convergePtr(const int* a,int target,int r1)
@@ -8894,6 +8902,22 @@ void slideWin(const char* a,int s)
     for(int i = 0;i < 26;i++)
     {
         alpha[i] = 'a' + i;
-        printf("%c ",alpha[i]);
     }
+    int alpha_num[26] = {0};
+    for(int i = 0;i < s;i++)
+    {
+        for(int j = 0;j < 26;j++)
+        {
+            if(*(a + i) == alpha[j])
+            {
+                alpha_num[j] = 1;
+            }
+        }
+    }
+    int sum = 0;
+    for(int i = 0;i < 26;i++)
+    {
+        sum += alpha_num[i];
+    }
+    printf("最长无重复子串 %d\n",sum);
 }

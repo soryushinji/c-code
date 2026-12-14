@@ -64,11 +64,11 @@ int main()
     // int* p = &a;
     // scanf("%d",p);
     // printf("%d\n",a);
-        char alpha[26];
-    for(int i = 0;i < 26;i++)
-    {
-        alpha[i] = 'a' + i;
-        printf("%c ",alpha[i]);
-    }
+    //     char alpha[26];
+    // for(int i = 0;i < 26;i++)
+    // {
+    //     alpha[i] = 'a' + i;
+    //     printf("%c ",alpha[i]);
+    // }
     return 0;
 }
