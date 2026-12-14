@@ -8886,7 +8886,7 @@ void convergePtr(const int* a,int target,int r1)
 }
 void fastSlowPtr(int* a,int x,int r2)
 {
-    int* b[] = {0};
+    int b[6];
     int num = 0;
     for(int i = 0;i < r2;i++)
     {
@@ -8897,11 +8897,11 @@ void fastSlowPtr(int* a,int x,int r2)
         }
     }
     printf("删除后: ");
-    for(int i = 0;i < num - 1;i++)
+    for(int i = 0;i < num;i++)
     {
         printf("%d ",*(b + i));
     }
-    printf(",新长度 %d\n",num - 1);
+    printf(",新长度 %d\n",num);
 }
 void slideWin(const char* a,int s)
 {
