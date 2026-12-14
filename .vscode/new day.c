@@ -8863,57 +8863,45 @@ int main()
 }
 void convergePtr(const int* a,int target,int r1)
 {
-    // for(int i = 0;i < r1;i++)
-    // {
-    //     for(int j = r1 - 1;j > i;j--)
-    //     {
-    //         if((*(a + i) + *(a + j)) == target)
-    //         {
-    //             printf("两数之和: 下标 %d 和 %d(%d + %d)\n",i,j,*(a + i),*(a + j));
-    //             return ;
-    //         }
-    //     }
-    // }
-    // printf("两数之和: 下标 %d 和 %d\n",-1,-1);
     int l = 0;
     int r = r1 - 1;
     while(l < r)
     {
-        if(*(a + l) + *(a + r) == target)
+        int num = *(a + l) + *(a + r);
+        if(num == target)
         {
             printf("两数之和: 下标 %d 和 %d(%d + %d)\n",l,r,*(a + l),*(a + r));
             return ;
         }
-        if(l % 2 == 0)
+        if(num < target)
         {
             l++;
         }
-        else
+        else if(num > target)
         {
             r--;
         }
     }
-    printf("两数之和: 下标 %d 和 %d\n",-1,-1);
+    printf("两数之和: %d 和 %d\n",-1,-1);
 }
 void fastSlowPtr(int* a,int x,int r2)
 {
+    int* b[] = {0};
+    int num = 0;
     for(int i = 0;i < r2;i++)
     {
-        if(*(a + i) == x)
+        if(*(a + i) != x)
         {
-            for(int j = i;j < r2 - 1;j++)
-            {  
-               *(a + j) = *(a + j + 1); 
-            }
-            r2--;
+            b[num] = *(a + i);
+            num++;
         }
     }
     printf("删除后: ");
-    for(int i = 0;i < r2;i++)
+    for(int i = 0;i < num - 1;i++)
     {
-        printf("%d ",*(a + i));
+        printf("%d ",*(b + i));
     }
-    printf(",新长度 %d\n",r2);
+    printf(",新长度 %d\n",num - 1);
 }
 void slideWin(const char* a,int s)
 {
