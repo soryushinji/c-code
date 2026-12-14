@@ -8742,6 +8742,7 @@ int is_sorted(int *a,int num)
 #endif
 //30综合题指针篇
 //题1
+#if 0
 void swap_value(int x,int y);
 void swap_addr(int* x,int* y);
 size_t my_strlen(char* a);
@@ -8767,11 +8768,11 @@ int main()
     printf("本机:");
     if(*p == 1)
     {
-        printf("大端\n");
+        printf("小端\n");
     }
     else if(*p == 0)
     {
-        printf("小端\n");
+        printf("大端\n");
     }
     //指针算术
     int arr1[5] = {1,2,3,4,5};
@@ -8790,8 +8791,9 @@ int main()
         pa++;
     }
     //my_strlen
-    size_t r = my_strlen(arr1);
-    printf("%zu\n",r);
+    size_t r = my_strlen(arr2);
+    printf("my_strlen(hello) = %zu\n",r);
+
     return 0;
 }
 void swap_value(int x,int y)
@@ -8814,4 +8816,11 @@ size_t my_strlen(char* a)
         a++;
     }
     return (char*)(a) - (char*)start;
+}
+#endif
+//题2
+int main()
+{
+
+    return 0;
 }
